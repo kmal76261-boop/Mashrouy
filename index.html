@@ -54,7 +54,7 @@ body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-ser
 </head>
 <body>
 <header><button onclick="openSettings()" style="position:absolute;left:14px;top:16px;background:#ffffff22;color:#fff;border:0;border-radius:50%!important;width:42px;height:42px;font-size:22px">⚙️</button><h1><span id="appLogo">🏪</span> <span id="appTitle">مشروعي</span></h1><p>إدارة المحل والبضائع والديون</p><div id="cloudStatus">وضع المعاينة — البيانات محفوظة على هذا الجهاز فقط</div></header>
-<div id="cloudGate"><div class="gate">
+<div id="cloudGate" style="display:none"><div class="gate">
 <h2>🏪 مشروعي</h2><p>ادخل برقم موبايلك وكلمة السر</p>
 <label>رقم الموبايل</label><input id="authPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
 <label>كلمة السر</label><input id="authPass" type="password" placeholder="••••••">
@@ -130,26 +130,13 @@ async function setupShop(){switchShop(profile.shopId);const ref=shopRef();const 
  cloudUnsubscribe=ref.onSnapshot(s=>{if(!s.exists)return;shopInfo=s.data();renderTeam();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true)){alert('المدير وقّف حسابك');cloudLogout();return}const r=s.data().data;if(!r||s.data().updatedBy===deviceId)return;if(!hasData(r)&&hasData(db)){queueCloudSave();return}if(localStorage.getItem('pendingSync')&&Number(db._updatedAt||0)>Number(r._updatedAt||0)){queueCloudSave();return}applyRemote(r);setCloudStatus('تم استلام تحديث من جهاز آخر')},err=>setCloudStatus('تعذر استقبال التحديث: '+err.message));
  renderTeam();setCloudStatus('متصل — المزامنة مفعّلة')}
 async function loadProfile(user){const snap=await firebase.firestore().collection('users').doc(user.uid).get();if(!snap.exists)return null;profile=snap.data();localStorage.setItem('mashrouyProfile',JSON.stringify(profile));await setupShop();return profile}
-function cloudInit(){
- try{const cp=JSON.parse(localStorage.getItem('mashrouyProfile')||'null');if(cp&&cp.shopId){profile=cp;switchShop(cp.shopId);unlockGate()}}catch(e){}
- if(typeof firebase==='undefined'){setCloudStatus('مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');return}
- try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);cloudReady=true;
- const savedPhone=localStorage.getItem('mashrouyPhone');if(savedPhone)document.getElementById('authPhone').value=savedPhone;
- firebase.auth().onAuthStateChanged(async user=>{
-  cloudUser=user||null;
-  if(!user){if(!isUnlocked())document.getElementById('cloudGate').style.display='grid';setCloudStatus('غير مسجل الدخول');if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}return}
-  if(registering)return;
-  try{const p=await loadProfile(user);if(!p)setCloudStatus('الحساب غير مربوط بمحل')}catch(e){setCloudStatus('خطأ في الاتصال: '+e.message)}
- });
- }catch(e){document.getElementById('authMessage').textContent='خطأ في إعداد Firebase: '+e.message}
-}
+function cloudInit(){setCloudStatus("البيانات محفوظة على هذا الجهاز")}
 async function cloudLogin(){const phone=normPhone(document.getElementById('authPhone').value),pass=document.getElementById('authPass').value;
  if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر 6 على الأقل');
  if(!navigator.onLine){if(localStorage.getItem('mashrouyPhone')===phone&&localStorage.getItem('mashrouyPassHash')===await passHash(pass)){profile=JSON.parse(localStorage.getItem('mashrouyProfile')||'null');if(profile)switchShop(profile.shopId);unlockGate();setCloudStatus('مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');return}return alert('البيانات غلط أو لسه متسجلتش على الجهاز ده، ادخل مرة بالنت الأول')}
- if(!cloudReady||typeof firebase==='undefined'){document.getElementById('authMessage').textContent='لسه بيتصل، استنى ثواني ودوس تاني';return}
- document.getElementById('authMessage').textContent='جارٍ الدخول…';
+ if(!cloudReady||typeof firebase==='undefined')return alert('جارٍ الاتصال، استنى ثواني');
  try{const cred=await firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass);cloudUser=cred.user;const p=await loadProfile(cred.user);if(!p){await firebase.auth().signOut();return alert('الحساب ده مش مربوط بمحل. لو انت من الفريق، المدير لازم يضيفك الأول')}await cacheCred(phone,pass);unlockGate()}
- catch(e){const m=e.message&&e.message.includes('موقوف')?'حسابك موقوف من المدير':'رقم الموبايل أو كلمة السر غلط';document.getElementById('authMessage').textContent=m+' ('+(e.code||e.message||'')+')';alert(m)}}
+ catch(e){alert(e.message&&e.message.includes('موقوف')?'حسابك موقوف من المدير':'رقم الموبايل أو كلمة السر غلط')}}
 async function cloudRegister(){const name=document.getElementById('regName').value.trim(),shop=document.getElementById('regShop').value.trim(),phone=normPhone(document.getElementById('regPhone').value),pass=document.getElementById('regPass').value;
  if(!name||!shop)return alert('اكتب اسمك واسم المحل');if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر 6 على الأقل');
  if(!navigator.onLine)return alert('لازم نت أول مرة لإنشاء الحساب');
@@ -177,17 +164,7 @@ async function toggleMember(uid,active){if(!profile||profile.role!=='manager')re
 async function cloudLogout(){gateUnlocked=false;profile=null;cloudLoaded=false;if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}if(cloudReady&&typeof firebase!=='undefined')await firebase.auth().signOut();document.getElementById('cloudGate').style.display='grid';closeSettings()}
 window.addEventListener('online',()=>{setCloudStatus('النت رجع — جارٍ المزامنة…');if(cloudUser&&profile)setupShop().then(()=>queueCloudSave()).catch(()=>{})});
 window.addEventListener('offline',()=>setCloudStatus('مفيش إنترنت — شغال وبيحفظ على الجهاز'));
-function queueCloudSave(){
- if(applyingCloud||!cloudLoaded)return;if(!navigator.onLine){setCloudStatus('مفيش إنترنت — شغال وبيحفظ على الجهاز، وهيزامن لما النت يرجع');return}if(!cloudUser||!cloudReady||!profile)return;
- clearTimeout(cloudWriteTimer);setCloudStatus('جارٍ تجهيز المزامنة…');
- cloudWriteTimer=setTimeout(async()=>{
-  try{const ref=shopRef();const snap=await ref.get();const remote=snap.exists?snap.data().data:null;
-   if(hasData(remote)&&!hasData(db)){applyRemote(remote);setCloudStatus('تم استرجاع بيانات السحابة بدل النسخة الفارغة');return}
-   if(hasData(remote)&&Number(remote._updatedAt||0)>Number(db._updatedAt||0)&&snap.data().updatedBy!==deviceId){applyRemote(remote);setCloudStatus('تم استلام تحديث أحدث من جهاز آخر');return}
-   await ref.update({data:JSON.parse(JSON.stringify(db)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:deviceId});localStorage.removeItem('pendingSync');setCloudStatus('تم حفظ التحديث على السحابة')}
-  catch(e){localStorage.setItem('pendingSync','1');setCloudStatus('الحفظ على الجهاز تم، والمزامنة هتكمل لما النت يرجع')}
- },700);
-}
+function queueCloudSave(){}
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function money(n){return (Number(n)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج'}
