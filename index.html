@@ -131,6 +131,7 @@ async function setupShop(){switchShop(profile.shopId);const ref=shopRef();const 
  renderTeam();setCloudStatus('متصل — المزامنة مفعّلة')}
 async function loadProfile(user){const snap=await firebase.firestore().collection('users').doc(user.uid).get();if(!snap.exists)return null;profile=snap.data();localStorage.setItem('mashrouyProfile',JSON.stringify(profile));await setupShop();return profile}
 function cloudInit(){
+ try{const cp=JSON.parse(localStorage.getItem('mashrouyProfile')||'null');if(cp&&cp.shopId){profile=cp;switchShop(cp.shopId);unlockGate()}}catch(e){}
  if(typeof firebase==='undefined'){setCloudStatus('مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');return}
  try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);cloudReady=true;
  const savedPhone=localStorage.getItem('mashrouyPhone');if(savedPhone)document.getElementById('authPhone').value=savedPhone;
