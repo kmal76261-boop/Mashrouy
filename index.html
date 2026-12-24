@@ -145,9 +145,10 @@ function cloudInit(){
 async function cloudLogin(){const phone=normPhone(document.getElementById('authPhone').value),pass=document.getElementById('authPass').value;
  if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر 6 على الأقل');
  if(!navigator.onLine){if(localStorage.getItem('mashrouyPhone')===phone&&localStorage.getItem('mashrouyPassHash')===await passHash(pass)){profile=JSON.parse(localStorage.getItem('mashrouyProfile')||'null');if(profile)switchShop(profile.shopId);unlockGate();setCloudStatus('مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');return}return alert('البيانات غلط أو لسه متسجلتش على الجهاز ده، ادخل مرة بالنت الأول')}
- if(!cloudReady||typeof firebase==='undefined')return alert('جارٍ الاتصال، استنى ثواني');
+ if(!cloudReady||typeof firebase==='undefined'){document.getElementById('authMessage').textContent='لسه بيتصل، استنى ثواني ودوس تاني';return}
+ document.getElementById('authMessage').textContent='جارٍ الدخول…';
  try{const cred=await firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass);cloudUser=cred.user;const p=await loadProfile(cred.user);if(!p){await firebase.auth().signOut();return alert('الحساب ده مش مربوط بمحل. لو انت من الفريق، المدير لازم يضيفك الأول')}await cacheCred(phone,pass);unlockGate()}
- catch(e){alert(e.message&&e.message.includes('موقوف')?'حسابك موقوف من المدير':'رقم الموبايل أو كلمة السر غلط')}}
+ catch(e){const m=e.message&&e.message.includes('موقوف')?'حسابك موقوف من المدير':'رقم الموبايل أو كلمة السر غلط';document.getElementById('authMessage').textContent=m+' ('+(e.code||e.message||'')+')';alert(m)}}
 async function cloudRegister(){const name=document.getElementById('regName').value.trim(),shop=document.getElementById('regShop').value.trim(),phone=normPhone(document.getElementById('regPhone').value),pass=document.getElementById('regPass').value;
  if(!name||!shop)return alert('اكتب اسمك واسم المحل');if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر 6 على الأقل');
  if(!navigator.onLine)return alert('لازم نت أول مرة لإنشاء الحساب');
