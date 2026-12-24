@@ -1,1 +1,15 @@
-{"name":"أنوار الإسلام","short_name":"أنوار الإسلام","start_url":"./index.html","scope":"./","display":"standalone","dir":"rtl","lang":"ar","background_color":"#f3f6f4","theme_color":"#174d3b","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{
+  "name": "مشروعي",
+  "short_name": "مشروعي",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f3f6f4",
+  "theme_color": "#174d3b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
