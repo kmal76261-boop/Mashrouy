@@ -55,16 +55,16 @@ body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-ser
 <body>
 <header><button onclick="openSettings()" style="position:absolute;left:14px;top:16px;background:#ffffff22;color:#fff;border:0;border-radius:50%!important;width:42px;height:42px;font-size:22px">⚙️</button><h1><span id="appLogo">🏪</span> <span id="appTitle">مشروعي</span></h1><p>إدارة المحل والبضائع والديون</p><div id="cloudStatus">وضع المعاينة — البيانات محفوظة على هذا الجهاز فقط</div></header>
 <div id="cloudGate"><div class="gate">
-<h2>🏪 مشروعي</h2><p>ادخل برقم موبايلك وكلمة السر</p>
+<h2>🏪 مشروعي</h2><p>اكتب رقمك السري بس</p>
 <label>رقم الموبايل</label><input id="authPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
-<label>كلمة السر</label><input id="authPass" type="password" placeholder="••••••">
+<label>الرقم السري</label><input id="authPass" type="password" inputmode="numeric" autocomplete="current-password" placeholder="الرقم السري" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <hr style="margin:16px 0;border:0;border-top:1px solid #e3eae5">
 <p><b>مدير ولسه معندكش محل؟</b> اعمل حسابك ومحلك:</p>
 <label>اسمك</label><input id="regName" placeholder="اسم المدير">
 <label>اسم المحل</label><input id="regShop" placeholder="اسم المحل">
 <label>رقم موبايلك</label><input id="regPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
-<label>كلمة سر جديدة</label><input id="regPass" type="password" placeholder="6 حروف أو أرقام على الأقل">
+<label>رقم سري جديد</label><input id="regPass" type="password" placeholder="6 أرقام على الأقل">
 <button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button>
 <p class="muted">الفريق مبيعملش حساب من هنا، المدير هو اللي بيضيفه من الإعدادات.</p>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
@@ -133,7 +133,7 @@ async function loadProfile(user){const snap=await firebase.firestore().collectio
 function cloudInit(){
  if(typeof firebase==='undefined'){setCloudStatus('مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');return}
  try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);cloudReady=true;
- const savedPhone=localStorage.getItem('mashrouyPhone');if(savedPhone)document.getElementById('authPhone').value=savedPhone;
+ const savedPhone=localStorage.getItem('mashrouyPhone');if(savedPhone){const ap=document.getElementById('authPhone');ap.value=savedPhone;ap.style.display='none';if(ap.previousElementSibling)ap.previousElementSibling.style.display='none'}
  firebase.auth().onAuthStateChanged(async user=>{
   cloudUser=user||null;
   if(!user){if(!isUnlocked())document.getElementById('cloudGate').style.display='grid';setCloudStatus('غير مسجل الدخول');if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}return}
@@ -143,8 +143,9 @@ function cloudInit(){
  }catch(e){document.getElementById('authMessage').textContent='خطأ في إعداد Firebase: '+e.message}
 }
 async function cloudLogin(){const phone=normPhone(document.getElementById('authPhone').value),pass=document.getElementById('authPass').value;
- if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر 6 على الأقل');
- if(!navigator.onLine){if(localStorage.getItem('mashrouyPhone')===phone&&localStorage.getItem('mashrouyPassHash')===await passHash(pass)){profile=JSON.parse(localStorage.getItem('mashrouyProfile')||'null');if(profile)switchShop(profile.shopId);unlockGate();setCloudStatus('مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');return}return alert('البيانات غلط أو لسه متسجلتش على الجهاز ده، ادخل مرة بالنت الأول')}
+ if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('الرقم السري 6 أرقام على الأقل');
+ if(localStorage.getItem('mashrouyPhone')===phone&&localStorage.getItem('mashrouyPassHash')===await passHash(pass)&&localStorage.getItem('mashrouyProfile')){profile=JSON.parse(localStorage.getItem('mashrouyProfile'));switchShop(profile.shopId);unlockGate();setCloudStatus(navigator.onLine?'جارٍ الاتصال والمزامنة…':'مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');if(navigator.onLine&&cloudReady&&typeof firebase!=='undefined'){try{const cred=await firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass);cloudUser=cred.user;await loadProfile(cred.user);if(localStorage.getItem('pendingSync'))queueCloudSave()}catch(e){setCloudStatus('شغال على الجهاز — المزامنة واقفة: '+(e.code||e.message))}}return}
+ if(!navigator.onLine)return alert('الرقم السري غلط أو لسه مدخلتش على الجهاز ده بالنت قبل كده')
  if(!cloudReady||typeof firebase==='undefined')return alert('جارٍ الاتصال، استنى ثواني');
  try{const cred=await firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass);cloudUser=cred.user;const p=await loadProfile(cred.user);if(!p){await firebase.auth().signOut();return alert('الحساب ده مش مربوط بمحل. لو انت من الفريق، المدير لازم يضيفك الأول')}await cacheCred(phone,pass);unlockGate()}
  catch(e){alert(e.message&&e.message.includes('موقوف')?'حسابك موقوف من المدير':'رقم الموبايل أو كلمة السر غلط')}}
@@ -154,7 +155,7 @@ async function cloudRegister(){const name=document.getElementById('regName').val
  registering=true;
  try{const cred=await firebase.auth().createUserWithEmailAndPassword(phoneEmail(phone),pass);cloudUser=cred.user;const uid=cred.user.uid;
   profile={name,phone,shopId:uid,role:'manager'};
-  await firebase.firestore().collection('shops').doc(uid).set({name,managerUid:uid,members:{[uid]:true},memberInfo:{[uid]:{name,phone,role:'manager'}},data:JSON.parse(JSON.stringify(defaults)),updatedBy:deviceId});
+  await firebase.firestore().collection('shops').doc(uid).set({name:shop,managerUid:uid,members:{[uid]:true},memberInfo:{[uid]:{name,phone,role:'manager'}},data:JSON.parse(JSON.stringify(defaults)),updatedBy:deviceId});
   await firebase.firestore().collection('users').doc(uid).set(profile);
   localStorage.removeItem('appName');await setupShop();await cacheCred(phone,pass);unlockGate();alert('تم إنشاء محلك ✅ ضيف فريقك من الإعدادات')}
  catch(e){document.getElementById('authMessage').textContent=(e.code||'')+' '+e.message;alert(e.code==='auth/email-already-in-use'?'رقم الموبايل ده متسجل قبل كده، ادخل من فوق':'تعذر إنشاء الحساب، شوف السبب مكتوب تحت')}
