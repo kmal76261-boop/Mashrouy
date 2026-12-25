@@ -1,4 +1,4 @@
-const CACHE='anwar-islam-v6';
+const CACHE='mashrouy-v2';
 const INDEX=new URL('./index.html',self.registration.scope).href;
 const CORE=[INDEX,new URL('./',self.registration.scope).href,
 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',
