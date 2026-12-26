@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 45 */
+/* وضوح الخطوط والأيقونات - نسخة 46 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -193,7 +193,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 45</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 46</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -380,7 +380,7 @@ let navStack=['capital'],histPushes=0,exiting=false;
 function pushHist(){try{history.pushState({m:1},'');histPushes++}catch(e){}}
 function setPage(p){if(page!==p){navStack.push(p);pushHist()}page=p;if(p!=='stock')currentCat=null;render()}
 function showExitAsk(){let d=document.getElementById('exitAsk');if(d)return;d=document.createElement('div');d.id='exitAsk';d.style.cssText='position:fixed;inset:0;background:#0008;z-index:200;display:grid;place-items:center;padding:20px';d.innerHTML=`<div style="background:linear-gradient(145deg,#082657,#041a3d);border:1.5px solid #fff;color:#f5c86b;border-radius:22px;padding:24px;width:min(100%,360px);text-align:center"><b style="font-size:22px">خروج من البرنامج؟</b><p style="color:#fff">موافق تخرج ولا نكمل؟</p><div style="display:flex;gap:10px"><button id="exitYes" style="flex:1;background:#b42318;color:#fff;border:0;border-radius:14px;padding:14px;font-size:18px;font-weight:800">موافق</button><button id="exitNo" style="flex:1;background:linear-gradient(135deg,#f5c86b,#c9932b);color:#041a3d;border:1.5px solid #fff;border-radius:14px;padding:14px;font-size:18px;font-weight:800">نكمل</button></div></div>`;document.body.appendChild(d);document.getElementById('exitNo').onclick=()=>d.remove();document.getElementById('exitYes').onclick=()=>{exiting=true;d.remove();history.go(-(histPushes+1))}}
-window.addEventListener('popstate',()=>{if(exiting)return;pushHist();if(document.getElementById('exitAsk'))return;if(navStack.length>1){navStack.pop();page=navStack[navStack.length-1];if(page!=='stock')currentCat=null;render()}else{showExitAsk()}});
+let forwarding=false;window.addEventListener('popstate',()=>{if(exiting)return;if(forwarding){forwarding=false;return}forwarding=true;try{history.forward()}catch(e){forwarding=false}if(document.getElementById('exitAsk'))return;if(navStack.length>1){navStack.pop();page=navStack[navStack.length-1];if(page!=='stock')currentCat=null;render()}else{showExitAsk()}});
 pushHist();
 function openItemReturn(id){returnFilterItemId=id;moveMode='return';page='returns';render()}
 function render(){
@@ -643,21 +643,27 @@ function initHomeTiles(){const root=document.getElementById('app');if(!root||pag
  [...wrap.children].forEach(el=>{el.dataset.key=tileKey(el);el.addEventListener('click',e=>{if(reorderMode){e.preventDefault();e.stopPropagation()}},true)});
 }
 function saveTileOrder(){const w=document.getElementById('allTiles');if(w)localStorage.setItem('mashrouyTileOrder',JSON.stringify([...w.children].map(tileKey)))}
-function moveTile(btn,dir){const el=btn.closest('#allTiles>*');if(!el)return;if(dir<0&&el.previousElementSibling)el.parentNode.insertBefore(el,el.previousElementSibling);if(dir>0&&el.nextElementSibling)el.parentNode.insertBefore(el.nextElementSibling,el);saveTileOrder()}
+function moveTile(btn,dir){const el=btn.closest('#allTiles>*');if(!el)return;const kids=[...el.parentNode.children],i=kids.indexOf(el);let j=i;
+ if(dir==='right')j=i-1;if(dir==='left')j=i+1;
+ if(dir==='up')j=i-(el.classList.contains('hwide')?1:2);
+ if(dir==='down')j=i+(el.classList.contains('hwide')?1:2);
+ if(j<0||j>=kids.length)return;const other=kids[j];
+ if(j<i)el.parentNode.insertBefore(el,other);else el.parentNode.insertBefore(other,el);
+ saveTileOrder()}
 function toggleReorder(){reorderMode=!reorderMode;const w=document.getElementById('allTiles');const b=document.getElementById('reorderBtn');
  if(b)b.innerHTML=reorderMode?'✅<small>تم الترتيب</small>':'↕️<small>ترتيب الأيقونات</small>';
  if(!w)return;w.querySelectorAll('.mvbtns').forEach(x=>x.remove());
- if(reorderMode)[...w.children].forEach(el=>{el.style.position='relative';const d=document.createElement('div');d.className='mvbtns';d.innerHTML='<button onclick="event.stopPropagation();moveTile(this,-1)">▲</button><button onclick="event.stopPropagation();moveTile(this,1)">▼</button>';el.appendChild(d)});
+ if(reorderMode)[...w.children].forEach(el=>{el.style.position='relative';const d=document.createElement('div');d.className='mvbtns';d.innerHTML='<button onclick="event.stopPropagation();moveTile(this,\'up\')">▲</button><button onclick="event.stopPropagation();moveTile(this,\'down\')">▼</button><button onclick="event.stopPropagation();moveTile(this,\'right\')">▶</button><button onclick="event.stopPropagation();moveTile(this,\'left\')">◀</button>';el.appendChild(d)});
  else saveTileOrder();}
 setInterval(()=>{if(page==='capital')initHomeTiles()},400);
 </script>
-<style>/*reorder v45*/
+<style>
 header{background:radial-gradient(circle at 85% -40%,#0d3573 0,#06204a 50%,#031633 100%)!important}
 body,main{background:#041a3d!important}
 .hnav{justify-content:center!important;background:#041a3d!important}
 .hnav #reorderBtn{color:#f5c86b!important;border:1.5px solid #fff;border-radius:16px;padding:8px 26px;font-size:22px}
 #allTiles .hwide{grid-column:1/-1!important}
-.mvbtns{position:absolute;top:6px;left:6px;display:flex;gap:6px;z-index:3}
-.mvbtns button{background:#facc15!important;color:#041a3d!important;border:2px solid #fff!important;border-radius:10px!important;padding:6px 12px!important;font-size:18px!important;margin:0!important}
+.mvbtns{position:absolute;top:6px;left:6px;display:flex;gap:5px;z-index:3}
+.mvbtns button{background:#facc15!important;color:#041a3d!important;border:2px solid #fff!important;border-radius:10px!important;padding:5px 9px!important;font-size:16px!important;margin:0!important}
 </style>
 </body></html>
