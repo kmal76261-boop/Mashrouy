@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #cfd8d2}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 18 */
+/* وضوح الخطوط والأيقونات - نسخة 19 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -87,7 +87,7 @@ button.primary,button.secondary,button.danger,button{font-size:18px;font-weight:
 <button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button>
 <p class="muted">الفريق مبيعملش حساب من هنا، المدير هو اللي بيضيفه من الإعدادات.</p>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 18</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 19</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#174d3b;background:#e6efe9;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -188,15 +188,21 @@ async function cloudRegister(){const name=document.getElementById('regName').val
  registering=false}
 async function addTeamMember(){if(!profile||profile.role!=='manager')return alert('المدير بس اللي يضيف الفريق');
  const name=document.getElementById('teamName').value.trim(),phone=normPhone(document.getElementById('teamPhone').value),pass=document.getElementById('teamPass').value;
- if(!name)return alert('اكتب اسم العضو');if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر المؤقتة 6 على الأقل');
+ if(!name)return alert('اكتب اسم العضو');if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('الرقم السري 6 أرقام على الأقل');
  if(!navigator.onLine)return alert('لازم نت لإضافة عضو جديد');
  let secondary;
- try{secondary=firebase.initializeApp(firebaseConfig,'team'+Date.now());const cred=await secondary.auth().createUserWithEmailAndPassword(phoneEmail(phone),pass);const uid=cred.user.uid;
-  await firebase.firestore().collection('users').doc(uid).set({name,phone,shopId:profile.shopId,role:'member'});
+ try{secondary=firebase.initializeApp(firebaseConfig,'team'+Date.now());
+  let cred;
+  try{cred=await secondary.auth().createUserWithEmailAndPassword(phoneEmail(phone),pass)}
+  catch(e){if(e.code!=='auth/email-already-in-use')throw e;
+   // حسابه اتعمل قبل كده وربطه مكملش: ندخل بيه ونكمل الربط
+   cred=await secondary.auth().signInWithEmailAndPassword(phoneEmail(phone),pass)}
+  const uid=cred.user.uid;
+  await secondary.firestore().collection('users').doc(uid).set({name,phone,shopId:profile.shopId,role:'member'});
   const upd={};upd['members.'+uid]=true;upd['memberInfo.'+uid]={name,phone,role:'member'};await shopRef().update(upd);
-  await secondary.auth().signOut();alert('تمت إضافة '+name+' ✅ يدخل برقم موبايله وكلمة السر المؤقتة، ويقدر يغيّرها من الإعدادات');
+  await secondary.auth().signOut();alert('تمت إضافة '+name+' ✅ يدخل برقم موبايله ورقمه السري');
   document.getElementById('teamName').value='';document.getElementById('teamPhone').value='';document.getElementById('teamPass').value=''}
- catch(e){alert(e.code==='auth/email-already-in-use'?'رقم الموبايل ده له حساب قبل كده':'تعذر الإضافة: '+e.message)}
+ catch(e){alert(e.code&&e.code.includes('wrong-password')||e.code&&e.code.includes('invalid-credential')?'الرقم ده له حساب برقم سري مختلف عن اللي كتبته':'تعذر الإضافة: '+(e.code||'')+' '+e.message)}
  if(secondary)secondary.delete().catch(()=>{})}
 async function toggleMember(uid,active){if(!profile||profile.role!=='manager')return;try{const upd={};upd['members.'+uid]=active;await shopRef().update(upd)}catch(e){alert('تعذر التنفيذ: '+e.message)}}
 async function cloudLogout(){gateUnlocked=false;profile=null;cloudLoaded=false;if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}if(cloudReady&&typeof firebase!=='undefined')await firebase.auth().signOut();document.getElementById('cloudGate').style.display='grid';closeSettings()}
