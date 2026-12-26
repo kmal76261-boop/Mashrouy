@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 39 */
+/* وضوح الخطوط والأيقونات - نسخة 40 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -130,7 +130,7 @@ header p{font-size:16px!important}
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 39</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 40</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -185,15 +185,19 @@ async function passHash(p){try{const b=await crypto.subtle.digest('SHA-256',new 
 async function cacheCred(phone,pass){localStorage.setItem('mashrouyPhone',normPhone(phone));localStorage.setItem('mashrouyPassHash',await passHash(pass));if(profile)localStorage.setItem('mashrouyProfile',JSON.stringify(profile))}
 function shopRef(){return firebase.firestore().collection('shops').doc(profile.shopId)}
 function switchShop(shopId){const k='mashrouy-'+shopId;if(KEY!==k){KEY=k;localStorage.setItem('mashrouyShopId',shopId);db=load();cloudLoaded=false;render()}}
-function renderTeam(){const list=document.getElementById('teamList');if(!list||!shopInfo)return;const info=shopInfo.memberInfo||{};const isMgr=profile&&profile.role==='manager';const uids=Object.keys(info).filter(u=>info[u].role!=='manager');list.innerHTML=uids.length?uids.map(uid=>{const m=info[uid],active=shopInfo.members&&shopInfo.members[uid]===true;return `<div class="card"><b>${esc(m.name||'')}</b><p class="muted">${esc(m.phone||'')} · ${active?'شغّال ✅':'معطّل ⛔'}</p>${isMgr?`<div style="display:flex;gap:8px"><button class="secondary" style="flex:1" onclick="toggleMember('${uid}',${active?'false':'true'})">${active?'تعطيل':'تشغيل'}</button><button class="danger" style="flex:1" onclick="deleteMember('${uid}','${esc(m.name||'')}')">حذف</button></div>`:''}</div>`}).join(''):'<div class="empty">لسه مفيش أعضاء</div>'}
-async function setupShop(){switchShop(profile.shopId);const ref=shopRef();const snap=await ref.get();if(!snap.exists)throw new Error('المحل غير موجود');shopInfo=snap.data();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true))throw new Error('حسابك موقوف من المدير');if(shopInfo.name&&!localStorage.getItem('appName')){localStorage.setItem('appName',shopInfo.name);if(typeof loadAppIdentity==='function')loadAppIdentity()}
+function cachedShopInfo(){try{return JSON.parse(localStorage.getItem('mashrouyShopInfo')||'null')}catch(e){return null}}
+function cacheShopInfo(){if(shopInfo)try{localStorage.setItem('mashrouyShopInfo',JSON.stringify({name:shopInfo.name,members:shopInfo.members,memberInfo:shopInfo.memberInfo}))}catch(e){}}
+async function loadTeam(){if(!profile||!navigator.onLine||typeof firebase==='undefined'||!cloudUser)return;try{const snap=await shopRef().get();if(snap.exists){shopInfo=snap.data();cacheShopInfo();if(page==='team')render()}}catch(e){}}
+async function editMember(uid){if(!profile||profile.role!=='manager')return;const info=((shopInfo||cachedShopInfo()||{}).memberInfo||{}),m=info[uid]||{};const name=prompt('اسم العضو',m.name||'');if(name===null)return;const phone=prompt('رقم موبايل العضو',m.phone||'');if(phone===null)return;if(!name.trim()||normPhone(phone).length<10)return alert('اكتب اسم ورقم موبايل صحيح');try{const upd={};upd['memberInfo.'+uid]={name:name.trim(),phone:normPhone(phone),role:'member'};await shopRef().update(upd);try{await firebase.firestore().collection('users').doc(uid).update({name:name.trim(),phone:normPhone(phone)})}catch(e){}await loadTeam();alert('تم تعديل '+name.trim()+' ✅')}catch(e){alert('تعذر التعديل: '+e.message)}}
+function renderTeam(){const list=document.getElementById('teamList');if(!list)return;const infoSrc=shopInfo||cachedShopInfo();if(!infoSrc){list.innerHTML='<div class="empty">جارٍ تحميل الأعضاء… لو مفيش نت ومفيش نسخة محفوظة على الجهاز مش هيظهروا</div>';return}const info=infoSrc.memberInfo||{};const isMgr=profile&&profile.role==='manager';const uids=Object.keys(info).filter(u=>info[u].role!=='manager');list.innerHTML=uids.length?uids.map(uid=>{const m=info[uid],active=infoSrc.members&&infoSrc.members[uid]===true;return `<div class="card"><b style="font-size:21px">${esc(m.name||'بدون اسم')}</b><p class="muted" style="font-size:17px">${esc(m.phone||'بدون رقم')} · ${active?'شغّال ✅':'معطّل ⛔'}</p>${isMgr?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" style="flex:1" onclick="editMember('${uid}')">✏️ تعديل</button><button class="secondary" style="flex:1" onclick="toggleMember('${uid}',${active?'false':'true'})">${active?'⛔ تعطيل':'✅ تشغيل'}</button><button class="danger" style="flex:1" onclick="deleteMember('${uid}','${esc(m.name||'')}')">🗑️ حذف</button></div>`:''}</div>`}).join(''):'<div class="empty">لسه مفيش أعضاء مضافين</div>'}
+async function setupShop(){switchShop(profile.shopId);const ref=shopRef();const snap=await ref.get();if(!snap.exists)throw new Error('المحل غير موجود');shopInfo=snap.data();cacheShopInfo();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true))throw new Error('حسابك موقوف من المدير');if(shopInfo.name&&!localStorage.getItem('appName')){localStorage.setItem('appName',shopInfo.name);if(typeof loadAppIdentity==='function')loadAppIdentity()}
  const remote=shopInfo.data||null;cloudLoaded=true;
  if(hasData(remote)&&!hasData(db))applyRemote(remote);
  else if(hasData(db)&&!hasData(remote))queueCloudSave();
  else if(hasData(db)&&hasData(remote)&&localStorage.getItem('pendingSync')){if(Number(db._updatedAt||0)>=Number(remote._updatedAt||0))queueCloudSave();else applyRemote(remote)}
  else if(hasData(remote))applyRemote(remote);
  if(cloudUnsubscribe)cloudUnsubscribe();
- cloudUnsubscribe=ref.onSnapshot(s=>{if(!s.exists)return;shopInfo=s.data();renderTeam();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true)){alert('المدير وقّف حسابك');cloudLogout();return}const r=s.data().data;if(!r||s.data().updatedBy===deviceId)return;if(!hasData(r)&&hasData(db)){queueCloudSave();return}if(localStorage.getItem('pendingSync')&&Number(db._updatedAt||0)>Number(r._updatedAt||0)){queueCloudSave();return}applyRemote(r);setCloudStatus('تم استلام تحديث من جهاز آخر')},err=>setCloudStatus('تعذر استقبال التحديث: '+err.message));
+ cloudUnsubscribe=ref.onSnapshot(s=>{if(!s.exists)return;shopInfo=s.data();cacheShopInfo();renderTeam();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true)){alert('المدير وقّف حسابك');cloudLogout();return}const r=s.data().data;if(!r||s.data().updatedBy===deviceId)return;if(!hasData(r)&&hasData(db)){queueCloudSave();return}if(localStorage.getItem('pendingSync')&&Number(db._updatedAt||0)>Number(r._updatedAt||0)){queueCloudSave();return}applyRemote(r);setCloudStatus('تم استلام تحديث من جهاز آخر')},err=>setCloudStatus('تعذر استقبال التحديث: '+err.message));
  renderTeam();setCloudStatus('متصل — المزامنة مفعّلة')}
 async function loadProfile(user){const snap=await firebase.firestore().collection('users').doc(user.uid).get();if(!snap.exists)return null;profile=snap.data();localStorage.setItem('mashrouyProfile',JSON.stringify(profile));await setupShop();return profile}
 
@@ -396,7 +400,7 @@ function render(){
  }
 
  if(page==='team'){
-  const info=(shopInfo&&shopInfo.memberInfo)||{};
+  const info=((shopInfo||cachedShopInfo())||{}).memberInfo||{};
   const mgrUid=Object.keys(info).find(u=>info[u].role==='manager');
   const mgr=mgrUid?info[mgrUid]:(profile&&profile.role==='manager'?profile:null);
   root.innerHTML=`<button class="secondary back" onclick="setPage('capital')">← رجوع للرئيسية</button><h2>👥 فريق المحل</h2>
@@ -404,7 +408,7 @@ function render(){
   <h3>الأعضاء</h3><div id="teamList"></div>
   ${profile&&profile.role==='manager'?`<div class="panel"><h3>إضافة عضو</h3><label>اسم العضو</label><input id="teamName" placeholder="الاسم"><label>رقم موبايله</label><input id="teamPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><label>رقم سري له</label><input id="teamPass" type="password" inputmode="numeric" placeholder="6 أرقام على الأقل"><button class="primary" style="width:100%" onclick="addTeamMember()">إضافة للفريق</button><p class="muted" id="teamMessage"></p></div>
   <div class="panel"><h3>إنشاء حساب محل جديد</h3><p class="muted">مدير جديد بمحل منفصل وفريق لوحده</p><label>اسم المدير</label><input id="regName" placeholder="اسم المدير"><label>اسم المحل</label><input id="regShop" placeholder="اسم المحل"><label>رقم موبايل المدير</label><input id="regPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><label>رقم سري جديد</label><input id="regPass" type="password" placeholder="6 أرقام على الأقل"><button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button></div>`:'<p class="muted">المدير بس هو اللي يضيف أو يوقف حد.</p>'}`;
-  renderTeam();
+  renderTeam();loadTeam();
  }
  if(page==='reportshome'){
    root.innerHTML=`<button class="secondary back" onclick="setPage('capital')">← رجوع للرئيسية</button><h2>📊 التقارير</h2><div class="grid"><div class="card tile main-tile" onclick="reportFrom=todayISO();reportTo=todayISO();setPage('reports')"><span class="icon-badge" style="background:#1565c0">📅</span><b>التقرير اليومي</b><small>حركة النهاردة</small></div><div class="card tile main-tile" onclick="reportFrom=todayISO().slice(0,8)+'01';reportTo=todayISO();setPage('reports')"><span class="icon-badge" style="background:#283593">📊</span><b>التقرير بالفترة</b><small>من تاريخ إلى تاريخ</small></div></div>`;
