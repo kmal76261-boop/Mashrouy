@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b3d91">
-<meta name="description" content="مشروعي لإدارة المحل والبضائع والديون">
+<meta name="description" content="مشروعي لإدارة محلك بسهولة ووضوح">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>مشروعي</title>
@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 33 */
+/* وضوح الخطوط والأيقونات - نسخة 35 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -77,9 +77,34 @@ button.primary,button.secondary,button.danger,button{font-size:18px;font-weight:
 .sale-wide,.in-wide{min-height:104px}
 .icon-badge{width:52px!important;height:52px!important}
 .capital-big .top-icon{width:56px!important;height:56px!important;margin:0 auto}
+</style><style>/*previewhome v34*/
+.hcapital{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-radius:22px;padding:16px;margin:4px 0 10px;box-shadow:0 5px 16px #0a2a5e14}
+.hcapval{font-size:30px;font-weight:900;color:#0b3d91;margin-top:8px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.hcard{background:#fff;border-radius:20px;padding:14px;box-shadow:0 5px 16px #0a2a5e12;cursor:pointer;min-height:112px}
+.hhead{display:flex;align-items:center;gap:10px}
+.hico{width:48px;height:48px;min-width:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px}
+.hcard b,.hcapital b{font-size:19px;display:block}
+.hcard small,.hcapital small{color:#5f7186;font-size:13px;display:block}
+.hval{font-size:22px;font-weight:900;color:#0b3d91;margin-top:8px}
+.hsub{margin-top:2px}
+.hsale,.hin{border-radius:20px;padding:14px;display:flex;align-items:center;gap:10px;text-align:right;cursor:pointer;font:inherit;min-height:84px}
+.hsale{background:linear-gradient(135deg,#0b3d91,#1565c0);color:#fff;border:0;box-shadow:0 8px 18px #0b3d9133}
+.hin{background:#fff;color:#0b3d91;border:1.5px solid #0b3d91}
+.hsale b,.hin b{display:block;font-size:20px}
+.hsale small,.hin small{display:block;font-size:12px;opacity:.9}
+.hcenter{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:150px}
+.hpill{background:#fee2e2;color:#b42318;border-radius:999px;padding:4px 12px;font-size:13px!important;font-weight:700}
+.hdebt{font-size:14px!important;color:#14213a!important}
+.hdebt b{display:inline;font-size:15px}
+.hnav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #d3e0f0;display:flex;justify-content:space-around;align-items:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 -4px 16px #0a2a5e14}
+.hnav button{background:none;border:0;font-size:20px;color:#5f7186;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit}
+.hnav button small{font-size:12px}
+.hnav button.on{color:#0b3d91;background:#dbeafe;border-radius:14px;padding:6px 14px}
+.hnav .hplus{background:#0b3d91;color:#fff;width:54px;height:54px;border-radius:50%;font-size:30px;justify-content:center;margin-top:-26px;box-shadow:0 8px 18px #0b3d9155}
 </style></head>
 <body>
-<header><button onclick="openSettings()" style="position:absolute;left:14px;top:16px;background:#ffffff22;color:#fff;border:0;border-radius:50%!important;width:42px;height:42px;font-size:22px">⚙️</button><h1><span id="appLogo">🏪</span> <span id="appTitle">مشروعي</span></h1><p>إدارة المحل والبضائع والديون</p><div id="cloudStatus">وضع المعاينة — البيانات محفوظة على هذا الجهاز فقط</div></header>
+<header><button onclick="openSettings()" style="position:absolute;left:14px;top:16px;background:#ffffff22;color:#fff;border:0;border-radius:50%!important;width:42px;height:42px;font-size:22px">⚙️</button><h1><span id="appLogo">🏪</span> <span id="appTitle">مشروعي</span></h1><p>إدارة محلك بسهولة ووضوح</p><div id="cloudStatus">وضع المعاينة — البيانات محفوظة على هذا الجهاز فقط</div></header>
 <div id="cloudGate"><div class="gate">
 <h2>🏪 مشروعي</h2><p>اكتب رقمك السري بس</p>
 <label>رقم الموبايل</label><input id="authPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
@@ -94,7 +119,7 @@ button.primary,button.secondary,button.danger,button{font-size:18px;font-weight:
 <button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button>
 <p class="muted">الفريق مبيعملش حساب من هنا، المدير هو اللي بيضيفه من أيقونة فريق المحل.</p>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 33</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 35</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -279,21 +304,22 @@ function render(){
   const receivables=db.debts.filter(d=>d.side==='toShop').reduce((a,d)=>a+remaining(d),0);
   const payables=db.debts.filter(d=>d.side==='fromShop').reduce((a,d)=>a+remaining(d),0);
   const low=lowStockItems().length;
-  root.innerHTML=`<div class="capital-big"><span class="top-icon" style="background:#0b3d91">💰</span><small>رأس المال</small><b>${money(totalCapital())}</b></div>
-  <div class="grid home-grid">
-  <div class="card tile main-tile" onclick="setPage('stock')"><span class="icon-badge" style="background:#1565c0">📦</span><b>البضائع</b><small>القيمة</small><strong class="stat">${money(inventoryValue('buy'))}</strong><small>${db.items.length} صنف</small></div>
-  <div class="card tile main-tile" onclick="setPage('cash')"><span class="icon-badge" style="background:#2e7d32">💵</span><b>الرصيد كاش</b><small>متاح الآن</small><strong class="stat">${money(db.cashBalance)}</strong><small>في الصندوق</small></div></div>
-  <div class="daily-actions"><button class="sale-wide" onclick="moveMode='out';setPage('moves')">🛒 <b>بيع</b><small>تسجيل عملية بيع جديدة</small></button><button class="in-wide" onclick="moveMode='in';setPage('moves')">🚚 <b>بضائع واردة</b><small>تسجيل شراء جديد</small></button></div>
-  <div style="margin:12px 0"><input id="homeSearch" autocomplete="off" placeholder="🔍 ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:16px;font-size:19px;border:2px solid #1565c0;border-radius:14px"><div id="homeMatches"></div></div>
-  <div class="grid home-grid">
-  <div class="card tile main-tile" onclick="setPage('lowstock')"><span class="icon-badge" style="background:#e53935">⚠️</span><b>تنبيه بانخفاض صنف</b><strong class="stat">${low} صنف</strong><small>يحتاج إعادة طلب</small></div>
-  <div class="card tile main-tile" onclick="debtTab='toShop';setPage('debts')"><span class="icon-badge" style="background:#6a1b9a">📒</span><b>الديون</b><small>ديون للمحل: <b>${money(receivables)}</b></small><small>ديون على المحل: <b>${money(payables)}</b></small></div>
-  <div class="card tile main-tile" onclick="setPage('expenses')"><span class="icon-badge" style="background:#ef6c00">🧾</span><b>المصروفات</b><strong class="stat">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</strong></div>
-  <div class="card tile main-tile" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><span class="icon-badge" style="background:#00838f">↩️</span><b>المرتجعات</b><small>مرتجع بيع</small></div>
-  <div class="card tile main-tile" onclick="setPage('reportshome')"><span class="icon-badge" style="background:#1565c0">📊</span><b>التقارير</b><small>اليومي وبالفترة</small></div>
-  <div class="card tile main-tile" onclick="setPage('stocktake')"><span class="icon-badge" style="background:#4527a0">🧮</span><b>الجرد</b><small>جرد فترة معينة</small></div>
-  <div class="card tile main-tile" onclick="setPage('team')"><span class="icon-badge" style="background:#283593">👥</span><b>فريق المحل</b><small>المدير والأعضاء</small></div>
-  </div>`;
+  root.innerHTML=`<div class="hcapital"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('wallet','#0b3d91')}</span><div><b>رأس المال</b><small>إجمالي رأس مال المحل</small></div></div><div class="hcapval">${money(totalCapital())}</div></div>
+<div class="hgrid">
+<div class="hcard" onclick="setPage('stock')"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('box','#1565c0')}</span><div><b>البضائع</b><small>القيمة</small></div></div><div class="hval">${money(inventoryValue('buy'))}</div><small class="hsub">${db.items.length} صنف</small></div>
+<div class="hcard" onclick="setPage('cash')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('cash','#2e7d32')}</span><div><b>الرصيد كاش</b><small>متاح الآن</small></div></div><div class="hval">${money(db.cashBalance)}</div><small class="hsub">في الصندوق</small></div>
+</div>
+<div class="hgrid">
+<button class="hsale" onclick="moveMode='out';setPage('moves')"><span class="hico" style="background:#ffffff33">${svgIcon('cart','#ffffff')}</span><span><b>بيع</b><small>تسجيل عملية بيع جديدة</small></span></button>
+<button class="hin" onclick="moveMode='in';setPage('moves')"><span class="hico" style="background:#dbeafe">${svgIcon('truck','#0b3d91')}</span><span><b>بضائع واردة</b><small>تسجيل شراء جديد</small></span></button>
+</div>
+<div style="margin:0 0 10px"><input id="homeSearch" autocomplete="off" placeholder="ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:14px 16px;font-size:17px;border:1px solid #c7d7ee;border-radius:16px;background:#fff"><div id="homeMatches"></div></div>
+<div class="hgrid">
+<div class="hcard hcenter" onclick="setPage('lowstock')"><span class="hico" style="background:#fee2e2">${svgIcon('warn','#e53935')}</span><b>تنبيه بانخفاض صنف</b><span class="hpill">${low} صنف يحتاج إعادة طلب</span></div>
+<div class="hcard hcenter" onclick="debtTab='toShop';setPage('debts')"><span class="hico" style="background:#ede9fe">${svgIcon('book','#6a1b9a')}</span><b>الديون</b><small class="hdebt">🟢 ديون للمحل <b>${money(receivables)}</b></small><small class="hdebt">🔴 ديون على المحل <b>${money(payables)}</b></small></div>
+<div class="hcard" onclick="setPage('expenses')"><div class="hhead"><span class="hico" style="background:#ffedd5">${svgIcon('receipt','#ef6c00')}</span><div><b>المصروفات</b><small>إجمالي المصروفات</small></div></div><div class="hval">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</div></div><div class="hcard" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><div class="hhead"><span class="hico" style="background:#ccfbf1">${svgIcon('ret','#00838f')}</span><div><b>المرتجعات</b><small>مرتجع بيع</small></div></div></div><div class="hcard" onclick="setPage('reportshome')"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('chart','#1565c0')}</span><div><b>التقارير</b><small>ملخص أداء المحل</small></div></div></div><div class="hcard" onclick="setPage('stocktake')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('clip','#2e7d32')}</span><div><b>الجرد</b><small>جرد فترة معينة</small></div></div></div><div class="hcard" onclick="setPage('team')"><div class="hhead"><span class="hico" style="background:#ede9fe">${svgIcon('users','#6a1b9a')}</span><div><b>فريق المحل</b><small>المدير والأعضاء</small></div></div></div>
+</div>
+<nav class="hnav"><button onclick="setPage('capital')" class="on">${svgIcon('home','#0b3d91')}<small>الرئيسية</small></button><button onclick="setPage('stock')">${svgIcon('box','#1565c0')}<small>البضائع</small></button><button class="hplus" onclick="moveMode='out';setPage('moves')">+</button><button onclick="debtTab='toShop';setPage('debts')">${svgIcon('book','#6a1b9a')}<small>الديون</small></button><button onclick="setPage('settings')">•••<small>المزيد</small></button></nav>`;
  }
  if(page==='inventory'){
   root.innerHTML=`<button class="secondary back" onclick="setPage('capital')">← رجوع للإجمالي العام لرأس المال</button><h2>إجمالي البضائع</h2><div class="grid"><div class="card tile main-tile" onclick="setPage('stock')"><span class="bigicon">🗂️</span><b>الأصناف</b><small>عرض الأقسام وإدارة الأصناف</small></div></div>`;
@@ -434,6 +460,7 @@ function addDebt(){let name=debtName.value.trim(),amount=Number(debtAmount.value
 function payDebt(id){let d=db.debts.find(x=>x.id===id),v=prompt('اكتب مبلغ السداد. المتبقي '+remaining(d));if(v===null)return;let n=Number(v);if(!Number.isFinite(n)||n<=0||n>remaining(d))return alert('مبلغ السداد غير صحيح');db.payments.push({id:crypto.randomUUID(),debtId:id,amount:n,date:Date.now()});db.cashBalance=Number(db.cashBalance||0)+(d.side==='toShop'?n:-n);save()}
 function showPayments(id){let d=db.debts.find(x=>x.id===id),ps=db.payments.filter(p=>p.debtId===id);alert('سجل سداد '+d.name+'\\n'+(ps.map(p=>new Date(p.date).toLocaleString('ar-EG')+' : '+money(p.amount)).join('\\n')||'لا توجد دفعات مسجلة'))}
 function setMoveMode(mode){moveMode=mode;selectedMoveItem=null;render()}
+function svgIcon(n,c){const p={wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>',box:'<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',cart:'<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12h10.8L21 7H6"/>',truck:'<path d="M2 6h12v11H2zM14 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/>',warn:'<path d="M12 3L22 20H2z"/><path d="M12 10v5M12 18h.01"/>',book:'<path d="M5 3h14v18H5z"/><path d="M9 3v18M12 8h4M12 12h4"/>',receipt:'<path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z"/><path d="M9 7h6M9 11h6"/>',ret:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',clip:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 12l2 2 4-4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15.3c1.6.7 2.6 2.2 3 4.7"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/>'};return `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="${c||'#0b3d91'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p[n]||''}</svg>`}
 function homeSearch(){const q=document.getElementById('homeSearch').value.trim().toLowerCase(),box=document.getElementById('homeMatches');if(!q){box.innerHTML='';return}const found=db.items.filter(it=>String(it.code||'').toLowerCase().includes(q)||String(it.name||'').toLowerCase().includes(q)).slice(0,20);box.innerHTML=found.length?found.map(it=>`<button class="secondary" style="width:100%;text-align:right;margin-top:6px" onclick="openHomeItem('${it.id}')"><b>${esc(it.name)}</b> · كود ${esc(it.code||'—')} · الموجود ${esc(it.qty)} ${unitName(it.unit)}</button>`).join(''):'<small class="note">لا توجد أصناف مطابقة</small>'}
 function openHomeItem(id){moveMode='out';setPage('moves');const inp=document.getElementById('moveSearch');const it=db.items.find(x=>x.id===id);if(inp&&it)inp.value=it.name;chooseMoveItem(id)}
 function searchMoveItem(){const q=document.getElementById('moveSearch').value.trim().toLowerCase(),box=document.getElementById('moveMatches');selectedMoveItem=null;document.getElementById('chosenMoveItem').innerHTML='لم يتم اختيار صنف بعد';document.getElementById('movePrice').textContent='';if(!q){box.innerHTML='';return}const found=db.items.filter(it=>String(it.code||'').toLowerCase().includes(q)||String(it.name||'').toLowerCase().includes(q)).slice(0,12);box.innerHTML=found.length?found.map(it=>`<button type="button" class="secondary" style="display:block;width:100%;text-align:right;margin:5px 0" onclick="chooseMoveItem('${it.id}')">${esc(it.name)} · كود ${esc(it.code||'—')} · رصيد ${esc(it.qty)}</button>`).join(''):'<small class="note">لا توجد أصناف مطابقة</small>'}
