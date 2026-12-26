@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 42 */
+/* وضوح الخطوط والأيقونات - نسخة 43 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -153,6 +153,29 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 #cloudGate h2{color:#f5c86b!important}
 #freshBanner{background:#06204a!important;color:#f5c86b!important;border:1px solid #fff}
 .empty{color:#e9d9ae!important}.item{border-bottom:1px solid #ffffff55!important}
+</style><style>/*tileborders v43*/
+.hwide{grid-column:1/-1!important;min-height:92px!important}
+.hcapital{border:3px solid #f5c86b!important}
+.hgrid .hcard{border-width:3px!important}
+.hgrid .hcard:nth-child(1){border-color:#38bdf8!important}
+.hgrid .hcard:nth-child(2){border-color:#4ade80!important}
+.hgrid .hcard:nth-child(3){border-color:#fb923c!important}
+.hgrid .hcard:nth-child(4){border-color:#2dd4bf!important}
+.hgrid .hcard:nth-child(5){border-color:#a78bfa!important}
+.hgrid .hcard:nth-child(6){border-color:#f472b6!important}
+.hgrid .hcard:nth-child(7){border-color:#facc15!important}
+.hsale{border:3px solid #4ade80!important}
+.hin{border:3px solid #38bdf8!important}
+.hwide{border-color:#f5c86b!important}
+.tile,.card{border-width:3px!important}
+.grid .tile:nth-child(1),.grid .card:nth-child(1){border-color:#38bdf8!important}
+.grid .tile:nth-child(2),.grid .card:nth-child(2){border-color:#4ade80!important}
+.grid .tile:nth-child(3),.grid .card:nth-child(3){border-color:#fb923c!important}
+.grid .tile:nth-child(4),.grid .card:nth-child(4){border-color:#2dd4bf!important}
+.grid .tile:nth-child(5),.grid .card:nth-child(5){border-color:#a78bfa!important}
+.grid .tile:nth-child(6),.grid .card:nth-child(6){border-color:#f472b6!important}
+.grid .tile:nth-child(7),.grid .card:nth-child(7){border-color:#facc15!important}
+.grid .tile:nth-child(8),.grid .card:nth-child(8){border-color:#f87171!important}
 </style></head>
 <body>
 <header><button onclick="openSettings()" style="position:absolute;left:14px;top:16px;background:#ffffff22;color:#fff;border:0;border-radius:50%!important;width:42px;height:42px;font-size:22px">⚙️</button><h1><span id="appLogo">🏪</span> <span id="appTitle">مشروعي</span></h1><p>إدارة محلك بسهولة ووضوح</p><div id="cloudStatus">وضع المعاينة — البيانات محفوظة على هذا الجهاز فقط</div></header>
@@ -163,7 +186,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 42</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 43</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -374,7 +397,7 @@ function render(){
 <div class="hgrid">
 <div class="hcard hcenter" onclick="setPage('lowstock')"><span class="hico" style="background:#fee2e2">${svgIcon('warn','#e53935')}</span><b>تنبيه بانخفاض صنف</b><span class="hpill">${low} صنف يحتاج إعادة طلب</span></div>
 <div class="hcard hcenter" onclick="debtTab='toShop';setPage('debts')"><span class="hico" style="background:#ede9fe">${svgIcon('book','#6a1b9a')}</span><b>الديون</b><small class="hdebt">🟢 ديون للمحل <b>${money(receivables)}</b></small><small class="hdebt">🔴 ديون على المحل <b>${money(payables)}</b></small></div>
-<div class="hcard" onclick="setPage('expenses')"><div class="hhead"><span class="hico" style="background:#ffedd5">${svgIcon('receipt','#ef6c00')}</span><div><b>المصروفات</b><small>إجمالي المصروفات</small></div></div><div class="hval">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</div></div><div class="hcard" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><div class="hhead"><span class="hico" style="background:#ccfbf1">${svgIcon('ret','#00838f')}</span><div><b>المرتجعات</b><small>مرتجع بيع</small></div></div></div><div class="hcard" onclick="setPage('reportshome')"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('chart','#1565c0')}</span><div><b>التقارير</b><small>ملخص أداء المحل</small></div></div></div><div class="hcard" onclick="setPage('stocktake')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('clip','#2e7d32')}</span><div><b>الجرد</b><small>جرد فترة معينة</small></div></div></div><div class="hcard" onclick="setPage('team')"><div class="hhead"><span class="hico" style="background:#ede9fe">${svgIcon('users','#6a1b9a')}</span><div><b>فريق المحل</b><small>المدير والأعضاء</small></div></div></div>
+<div class="hcard" onclick="setPage('expenses')"><div class="hhead"><span class="hico" style="background:#ffedd5">${svgIcon('receipt','#ef6c00')}</span><div><b>المصروفات</b><small>إجمالي المصروفات</small></div></div><div class="hval">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</div></div><div class="hcard" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><div class="hhead"><span class="hico" style="background:#ccfbf1">${svgIcon('ret','#00838f')}</span><div><b>المرتجعات</b><small>مرتجع بيع</small></div></div></div><div class="hcard" onclick="setPage('reportshome')"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('chart','#1565c0')}</span><div><b>التقارير</b><small>ملخص أداء المحل</small></div></div></div><div class="hcard" onclick="setPage('stocktake')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('clip','#2e7d32')}</span><div><b>الجرد</b><small>جرد فترة معينة</small></div></div></div><div class="hcard hwide" onclick="setPage('team')"><div class="hhead"><span class="hico" style="background:#ede9fe">${svgIcon('users','#6a1b9a')}</span><div><b>فريق المحل</b><small>المدير والأعضاء</small></div></div></div>
 </div>
 <nav class="hnav"><button onclick="setPage('capital')" class="on">${svgIcon('home','#0b5d3b')}<small>الرئيسية</small></button><button onclick="setPage('stock')">${svgIcon('box','#1565c0')}<small>البضائع</small></button><button class="hplus" onclick="moveMode='out';setPage('moves')">+</button><button onclick="debtTab='toShop';setPage('debts')">${svgIcon('book','#6a1b9a')}<small>الديون</small></button><button onclick="setPage('settings')">•••<small>المزيد</small></button></nav>`;
  }
