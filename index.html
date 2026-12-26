@@ -72,6 +72,7 @@ html,body{overscroll-behavior-y:none}
 <p class="muted" id="authMessage"></p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#174d3b;background:#e6efe9;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
+<script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
 <script>
 let KEY='mashrouy-'+(localStorage.getItem('mashrouyShopId')||'guest');
 const defaults={categories:['أصناف متنوعة'],categoryImages:{},items:[],debts:[],payments:[],moves:[],priceHistory:[],expenses:[],cashBalance:0};
@@ -149,12 +150,13 @@ function cloudInit(){
  });
  }catch(e){document.getElementById('authMessage').textContent='خطأ في إعداد Firebase: '+e.message}
 }
-async function cloudLogin(){const phone=normPhone(document.getElementById('authPhone').value),pass=document.getElementById('authPass').value;
- if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر 6 على الأقل');
- if(!navigator.onLine){if(localStorage.getItem('mashrouyPhone')===phone&&localStorage.getItem('mashrouyPassHash')===await passHash(pass)){profile=JSON.parse(localStorage.getItem('mashrouyProfile')||'null');if(profile)switchShop(profile.shopId);unlockGate();setCloudStatus('مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');return}return alert('البيانات غلط أو لسه متسجلتش على الجهاز ده، ادخل مرة بالنت الأول')}
+async function cloudLogin(){document.getElementById('authMessage').textContent='جارٍ الدخول…';const phone=normPhone(document.getElementById('authPhone').value),pass=document.getElementById('authPass').value;
+ if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('الرقم السري 6 أرقام على الأقل');
+ if(localStorage.getItem('mashrouyPhone')===phone&&localStorage.getItem('mashrouyPassHash')===await passHash(pass)&&localStorage.getItem('mashrouyProfile')){profile=JSON.parse(localStorage.getItem('mashrouyProfile'));unlockGate();try{switchShop(profile.shopId)}catch(e){}setCloudStatus(navigator.onLine?'جارٍ الاتصال والمزامنة…':'مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');if(navigator.onLine&&cloudReady&&typeof firebase!=='undefined'){try{const cred=await firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass);cloudUser=cred.user;await loadProfile(cred.user);if(localStorage.getItem('pendingSync'))queueCloudSave()}catch(e){setCloudStatus('شغال على الجهاز — المزامنة واقفة: '+(e.code||e.message))}}return}
+ if(!navigator.onLine)return alert('الرقم السري غلط أو لسه مدخلتش على الجهاز ده بالنت قبل كده')
  if(!cloudReady||typeof firebase==='undefined')return alert('جارٍ الاتصال، استنى ثواني');
- try{const cred=await firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass);cloudUser=cred.user;const p=await loadProfile(cred.user);if(!p){await firebase.auth().signOut();return alert('الحساب ده مش مربوط بمحل. لو انت من الفريق، المدير لازم يضيفك الأول')}await cacheCred(phone,pass);unlockGate()}
- catch(e){alert(e.message&&e.message.includes('موقوف')?'حسابك موقوف من المدير':'رقم الموبايل أو كلمة السر غلط')}}
+ try{const cred=await Promise.race([firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass),new Promise((_,rj)=>setTimeout(()=>rj(new Error('الاتصال طول قوي، جرّب تاني')),15000))]);cloudUser=cred.user;document.getElementById('authMessage').textContent='تم الدخول، جارٍ فتح المحل…';const p=await loadProfile(cred.user);if(!p){await firebase.auth().signOut();return alert('الحساب ده مش مربوط بمحل. لو انت من الفريق، المدير لازم يضيفك الأول')}await cacheCred(phone,pass);unlockGate()}
+ catch(e){document.getElementById('authMessage').textContent='سبب الوقوف: '+(e.code||'')+' '+(e.message||e);alert(e.message&&e.message.includes('موقوف')?'حسابك موقوف من المدير':'معرفش يدخل، شوف سبب الوقوف مكتوب تحت خالص')}}
 async function cloudRegister(){const name=document.getElementById('regName').value.trim(),shop=document.getElementById('regShop').value.trim(),phone=normPhone(document.getElementById('regPhone').value),pass=document.getElementById('regPass').value;
  if(!name||!shop)return alert('اكتب اسمك واسم المحل');if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر 6 على الأقل');
  if(!navigator.onLine)return alert('لازم نت أول مرة لإنشاء الحساب');
