@@ -112,7 +112,7 @@ const deviceId=localStorage.getItem('deviceId')||(localStorage.setItem('deviceId
 function applyRemote(remote){try{if(hasData(db))localStorage.setItem(KEY+'-backup',JSON.stringify(db))}catch(e){} applyingCloud=true;db={...defaults,...remote};normalizeDb();localStorage.setItem(KEY,JSON.stringify(db));localStorage.removeItem('pendingSync');applyingCloud=false;if(!userBusy()&&!selectedMoveItem)render()}
 function setCloudStatus(s){const e=document.getElementById('cloudStatus');if(e)e.textContent=s}
 let gateUnlocked=false;function isUnlocked(){return gateUnlocked}
-function unlockGate(){try{renderTeam()}catch(e){} gateUnlocked=true;document.getElementById('cloudGate').style.display='none'}
+function unlockGate(){gateUnlocked=true;document.getElementById('cloudGate').style.display='none'}
 function normPhone(p){let d=String(p||'').replace(/\D/g,'');if(d.startsWith('20')&&d.length===12)d='0'+d.slice(2);return d}
 function phoneEmail(p){return normPhone(p)+'@mashrouy.app'}
 async function passHash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mashrouy:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+p.length}}
@@ -142,7 +142,7 @@ function cloudInit(){
  });
  }catch(e){document.getElementById('authMessage').textContent='خطأ في إعداد Firebase: '+e.message}
 }
-async function cloudLogin(){const phone=normPhone(document.getElementById('authPhone').value),pass=document.getElementById('authPass').value;
+async function cloudLogin(){document.getElementById('authMessage').textContent='جارٍ فتح البرنامج…';const phone=normPhone(document.getElementById('authPhone').value),pass=document.getElementById('authPass').value;
  if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر 6 على الأقل');
  if(!navigator.onLine){if(localStorage.getItem('mashrouyPhone')===phone&&localStorage.getItem('mashrouyPassHash')===await passHash(pass)){profile=JSON.parse(localStorage.getItem('mashrouyProfile')||'null');if(profile)switchShop(profile.shopId);unlockGate();setCloudStatus('مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');return}return alert('البيانات غلط أو لسه متسجلتش على الجهاز ده، ادخل مرة بالنت الأول')}
  if(!cloudReady||typeof firebase==='undefined')return alert('جارٍ الاتصال، استنى ثواني');
@@ -161,7 +161,7 @@ async function cloudRegister(){const name=document.getElementById('regName').val
  registering=false}
 async function addTeamMember(){if(!profile||profile.role!=='manager')return alert('المدير بس اللي يضيف الفريق');
  const name=document.getElementById('teamName').value.trim(),phone=normPhone(document.getElementById('teamPhone').value),pass=document.getElementById('teamPass').value;
- if(!name)return alert('اكتب اسم العضو');if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('الرقم السري المؤقت 6 أرقام على الأقل');
+ if(!name)return alert('اكتب اسم العضو');if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر المؤقتة 6 على الأقل');
  if(!navigator.onLine)return alert('لازم نت لإضافة عضو جديد');
  let secondary;
  try{secondary=firebase.initializeApp(firebaseConfig,'team'+Date.now());const cred=await secondary.auth().createUserWithEmailAndPassword(phoneEmail(phone),pass);const uid=cred.user.uid;
@@ -227,7 +227,7 @@ function setCashBalance(){const v=document.getElementById('cashOpening').value,n
 function addExpense(){const category=document.getElementById('expenseCategory').value,amountText=document.getElementById('expenseAmount').value,amount=Number(amountText),date=document.getElementById('expenseDate').value,note=document.getElementById('expenseNote').value.trim();if(!amountText||!Number.isFinite(amount)||amount<=0||!date)return alert('اكتب قيمة المصروف والتاريخ بشكل صحيح');if(amount>Number(db.cashBalance||0))return alert('الرصيد الكاش غير كافٍ لتسجيل المصروف. سجّل الرصيد أولًا أو راجع المبلغ.');db.cashBalance=Number((Number(db.cashBalance||0)-amount).toFixed(2));db.expenses.push({id:crypto.randomUUID(),category,amount,date:dateToStamp(date),note,createdAt:Date.now()});save()}
 function setPage(p){page=p;if(p!=='stock')currentCat=null;render()}
 function openItemReturn(id){returnFilterItemId=id;moveMode='return';page='returns';render()}
-function render(){try{renderTeam()}catch(e){} 
+function render(){
  const fb=document.getElementById('freshBanner');if(fb)fb.style.display=hasData(db)?'none':'';
  const root=document.getElementById('app');
 
@@ -414,7 +414,7 @@ header{background:linear-gradient(135deg,#0d3b2a,#17684a 60%,#1d7a56)!important;
 <button class="primary" style="width:100%" onclick="dailyReport()">📊 تقرير اليوم</button>
 <button class="secondary" style="width:100%" onclick="downloadBackup()">⬇️ تنزيل نسخة احتياطية</button>
 <label>استرجاع نسخة احتياطية</label><input type="file" accept=".json,application/json" onchange="restoreBackup(event)">
-<div id="teamSection" style="display:none"><h3>👥 فريق المحل</h3><p class="muted">انت المدير، وانت بس اللي تضيف الفريق أو توقف حد. الكل له نفس صلاحيات الشغل.</p><div id="teamList"></div><label>اسم العضو</label><input id="teamName" placeholder="الاسم"><label>رقم موبايله</label><input id="teamPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><label>رقم سري مؤقت له</label><input id="teamPass" type="password" placeholder="6 على الأقل"><button class="primary" style="width:100%" onclick="addTeamMember()">إضافة للفريق</button></div>
+<div id="teamSection" style="display:none"><h3>👥 فريق المحل</h3><p class="muted">انت المدير، وانت بس اللي تضيف الفريق أو توقف حد. الكل له نفس صلاحيات الشغل.</p><div id="teamList"></div><label>اسم العضو</label><input id="teamName" placeholder="الاسم"><label>رقم موبايله</label><input id="teamPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><label>كلمة سر مؤقتة له</label><input id="teamPass" type="password" placeholder="6 على الأقل"><button class="primary" style="width:100%" onclick="addTeamMember()">إضافة للفريق</button></div>
 <h3>تغيير كلمة السر</h3>
 <label>كلمة السر الحالية</label><input id="oldPin" type="password" inputmode="numeric">
 <label>كلمة السر الجديدة</label><input id="newPin" type="password" inputmode="numeric">
