@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #cfd8d2}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 19 */
+/* وضوح الخطوط والأيقونات - نسخة 20 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -87,7 +87,7 @@ button.primary,button.secondary,button.danger,button{font-size:18px;font-weight:
 <button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button>
 <p class="muted">الفريق مبيعملش حساب من هنا، المدير هو اللي بيضيفه من الإعدادات.</p>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 19</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 20</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#174d3b;background:#e6efe9;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -139,7 +139,7 @@ async function passHash(p){try{const b=await crypto.subtle.digest('SHA-256',new 
 async function cacheCred(phone,pass){localStorage.setItem('mashrouyPhone',normPhone(phone));localStorage.setItem('mashrouyPassHash',await passHash(pass));if(profile)localStorage.setItem('mashrouyProfile',JSON.stringify(profile))}
 function shopRef(){return firebase.firestore().collection('shops').doc(profile.shopId)}
 function switchShop(shopId){const k='mashrouy-'+shopId;if(KEY!==k){KEY=k;localStorage.setItem('mashrouyShopId',shopId);db=load();cloudLoaded=false;render()}}
-function renderTeam(){const sec=document.getElementById('teamSection');if(!sec)return;const isMgr=profile&&profile.role==='manager';sec.style.display=isMgr?'':'none';if(!isMgr||!shopInfo)return;const info=shopInfo.memberInfo||{};document.getElementById('teamList').innerHTML=Object.keys(info).map(uid=>{const m=info[uid],active=shopInfo.members&&shopInfo.members[uid]===true;return `<div class="card"><b>${esc(m.name||'')}</b> ${m.role==='manager'?'(المدير)':''}<p class="muted">${esc(m.phone||'')} · ${active?'شغّال':'موقوف'}</p>${m.role!=='manager'?`<button class="secondary" onclick="toggleMember('${uid}',${active?'false':'true'})">${active?'إيقاف':'تشغيل'}</button>`:''}</div>`}).join('')}
+function renderTeam(){const list=document.getElementById('teamList');if(!list||!shopInfo)return;const info=shopInfo.memberInfo||{};const isMgr=profile&&profile.role==='manager';const uids=Object.keys(info).filter(u=>info[u].role!=='manager');list.innerHTML=uids.length?uids.map(uid=>{const m=info[uid],active=shopInfo.members&&shopInfo.members[uid]===true;return `<div class="card"><b>${esc(m.name||'')}</b><p class="muted">${esc(m.phone||'')} · ${active?'شغّال ✅':'موقوف ⛔'}</p>${isMgr?`<button class="secondary" onclick="toggleMember('${uid}',${active?'false':'true'})">${active?'إيقاف':'تشغيل'}</button>`:''}</div>`}).join(''):'<div class="empty">لسه مفيش أعضاء</div>'}
 async function setupShop(){switchShop(profile.shopId);const ref=shopRef();const snap=await ref.get();if(!snap.exists)throw new Error('المحل غير موجود');shopInfo=snap.data();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true))throw new Error('حسابك موقوف من المدير');if(shopInfo.name&&!localStorage.getItem('appName')){localStorage.setItem('appName',shopInfo.name);if(typeof loadAppIdentity==='function')loadAppIdentity()}
  const remote=shopInfo.data||null;cloudLoaded=true;
  if(hasData(remote)&&!hasData(db))applyRemote(remote);
@@ -190,7 +190,7 @@ async function addTeamMember(){if(!profile||profile.role!=='manager')return aler
  const name=document.getElementById('teamName').value.trim(),phone=normPhone(document.getElementById('teamPhone').value),pass=document.getElementById('teamPass').value;
  if(!name)return alert('اكتب اسم العضو');if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('الرقم السري 6 أرقام على الأقل');
  if(!navigator.onLine)return alert('لازم نت لإضافة عضو جديد');
- let secondary;
+ let secondary;const tm=document.getElementById('teamMessage');if(tm)tm.textContent='جارٍ الإضافة… استنى شوية';
  try{secondary=firebase.initializeApp(firebaseConfig,'team'+Date.now());
   let cred;
   try{cred=await secondary.auth().createUserWithEmailAndPassword(phoneEmail(phone),pass)}
@@ -202,7 +202,7 @@ async function addTeamMember(){if(!profile||profile.role!=='manager')return aler
   const upd={};upd['members.'+uid]=true;upd['memberInfo.'+uid]={name,phone,role:'member'};await shopRef().update(upd);
   await secondary.auth().signOut();alert('تمت إضافة '+name+' ✅ يدخل برقم موبايله ورقمه السري');
   document.getElementById('teamName').value='';document.getElementById('teamPhone').value='';document.getElementById('teamPass').value=''}
- catch(e){alert(e.code&&e.code.includes('wrong-password')||e.code&&e.code.includes('invalid-credential')?'الرقم ده له حساب برقم سري مختلف عن اللي كتبته':'تعذر الإضافة: '+(e.code||'')+' '+e.message)}
+ catch(e){if(tm)tm.textContent='سبب الوقوف: '+(e.code||'')+' '+(e.message||e);alert(e.code&&e.code.includes('wrong-password')||e.code&&e.code.includes('invalid-credential')?'الرقم ده له حساب برقم سري مختلف عن اللي كتبته':'تعذر الإضافة: '+(e.code||'')+' '+e.message)}
  if(secondary)secondary.delete().catch(()=>{})}
 async function toggleMember(uid,active){if(!profile||profile.role!=='manager')return;try{const upd={};upd['members.'+uid]=active;await shopRef().update(upd)}catch(e){alert('تعذر التنفيذ: '+e.message)}}
 async function cloudLogout(){gateUnlocked=false;profile=null;cloudLoaded=false;if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}if(cloudReady&&typeof firebase!=='undefined')await firebase.auth().signOut();document.getElementById('cloudGate').style.display='grid';closeSettings()}
@@ -272,7 +272,7 @@ function render(){
   <div class="summary-strip"><div onclick="setPage('cash')" style="cursor:pointer"><span class="top-icon" style="background:#b8860b">💵</span><small>الرصيد كاش</small><b>${money(db.cashBalance)}</b></div><div><span class="top-icon" style="background:#1565c0">📦</span><small>قيمة البضائع</small><b>${money(inventoryValue('buy'))}</b></div><div onclick="debtTab='toShop';setPage('debts')" style="cursor:pointer"><span class="top-icon" style="background:#00897b">📒</span><small>ديون للمحل</small><b>${money(receivables)}</b></div></div>
   <div class="daily-actions"><button class="sale-wide" onclick="moveMode='out';setPage('moves')">🛒 <b>بيع</b><small>وخروج من المخزون</small></button><button class="in-wide" onclick="moveMode='in';setPage('moves')">📥 <b>بضائع واردة</b><small>للمخزون</small></button></div>
   <div class="grid">
-<div class="card tile main-tile" onclick="setPage('stock')"><span class="icon-badge" style="background:#f59e0b">🗂️</span><b>الأصناف والأقسام</b><small>${db.items.length} صنف</small></div><div class="card tile main-tile" onclick="setPage('lowstock')"><span class="icon-badge" style="background:#e53935">🔔</span><b>تنبيه بانخفاض صنف</b><strong class="stat">${low} صنف</strong></div></div><div class="grid3"><div class="card tile small-tile" onclick="debtTab='fromShop';setPage('debts')"><span class="icon-badge" style="background:#c62828">📕</span><b>ديون على المحل</b><strong class="stat">${money(payables)}</strong></div><div class="card tile small-tile" onclick="setPage('expenses')"><span class="icon-badge" style="background:#6a1b9a">🧾</span><b>المصروفات</b><strong class="stat">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</strong></div><div class="card tile small-tile" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><span class="icon-badge" style="background:#ef6c00">↩️</span><b>المرتجعات</b><small>مرتجع بيع</small></div></div><div class="grid"><div class="card tile main-tile" onclick="reportFrom=todayISO();reportTo=todayISO();setPage('reports')"><span class="icon-badge" style="background:#1565c0">📅</span><b>تقرير يومي</b><small>حركة النهاردة</small></div><div class="card tile main-tile" onclick="reportFrom=todayISO().slice(0,8)+'01';reportTo=todayISO();setPage('reports')"><span class="icon-badge" style="background:#283593">📊</span><b>تقرير بالفترة</b><small>من تاريخ إلى تاريخ</small></div></div>`;
+<div class="card tile main-tile" onclick="setPage('stock')"><span class="icon-badge" style="background:#f59e0b">🗂️</span><b>الأصناف والأقسام</b><small>${db.items.length} صنف</small></div><div class="card tile main-tile" onclick="setPage('lowstock')"><span class="icon-badge" style="background:#e53935">🔔</span><b>تنبيه بانخفاض صنف</b><strong class="stat">${low} صنف</strong></div></div><div class="grid3"><div class="card tile small-tile" onclick="debtTab='fromShop';setPage('debts')"><span class="icon-badge" style="background:#c62828">📕</span><b>ديون على المحل</b><strong class="stat">${money(payables)}</strong></div><div class="card tile small-tile" onclick="setPage('expenses')"><span class="icon-badge" style="background:#6a1b9a">🧾</span><b>المصروفات</b><strong class="stat">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</strong></div><div class="card tile small-tile" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><span class="icon-badge" style="background:#ef6c00">↩️</span><b>المرتجعات</b><small>مرتجع بيع</small></div></div><div class="grid"><div class="card tile main-tile" onclick="reportFrom=todayISO();reportTo=todayISO();setPage('reports')"><span class="icon-badge" style="background:#1565c0">📅</span><b>تقرير يومي</b><small>حركة النهاردة</small></div><div class="card tile main-tile" onclick="reportFrom=todayISO().slice(0,8)+'01';reportTo=todayISO();setPage('reports')"><span class="icon-badge" style="background:#283593">📊</span><b>تقرير بالفترة</b><small>من تاريخ إلى تاريخ</small></div></div><div class="grid"><div class="card tile main-tile" onclick="setPage('team')"><span class="icon-badge" style="background:#00838f">👥</span><b>فريق المحل</b><small>المدير والأعضاء</small></div></div>`;
  }
  if(page==='inventory'){
   root.innerHTML=`<button class="secondary back" onclick="setPage('capital')">← رجوع للإجمالي العام لرأس المال</button><h2>إجمالي البضائع</h2><div class="grid"><div class="card tile main-tile" onclick="setPage('stock')"><span class="bigicon">🗂️</span><b>الأصناف</b><small>عرض الأقسام وإدارة الأصناف</small></div><div class="card tile main-tile" onclick="setPage('moves')"><span class="bigicon">⇄</span><b>حركة البضائع</b><small>البيع والوارد وسجل الحركات</small></div><div class="card tile main-tile" onclick="setPage('stocktake')"><span class="bigicon">🧮</span><b>الجرد</b><small>جرد فترة معينة قابل للطباعة والحفظ</small></div><div class="card tile main-tile" onclick="setPage('reports')"><span class="bigicon">📊</span><b>تقارير حركة البضائع</b><small>بحث تفصيلي بالمواعيد والأصناف</small></div></div>`;
@@ -326,6 +326,17 @@ function render(){
  if(page==='stocktake'){
   const rows=stockRows();
   root.innerHTML=`<button class="secondary back" onclick="setPage('capital')">← رجوع للرئيسية</button><h2>🧮 الجرد</h2><div class="panel"><label>من يوم</label><input type="date" value="${stockFrom}" onchange="stockFrom=this.value;render()"><label>إلى يوم</label><input type="date" value="${stockTo}" onchange="stockTo=this.value;render()"><div style="display:flex;gap:8px;margin-top:10px"><button class="primary" style="flex:1" onclick="printStock()">🖨️ طباعة / حفظ PDF</button><button class="secondary" style="flex:1" onclick="saveStock()">💾 حفظ ملف</button></div></div><div class="panel" style="overflow-x:auto"><table style="width:100%;text-align:center"><tr><th>الصنف</th><th>أول المدة</th><th>وارد</th><th>بيع</th><th>آخر المدة</th><th>الفعلي</th><th>الفرق</th></tr>${rows.map(r=>`<tr><td>${esc(r.it.name)}</td><td>${r.open}</td><td>${r.inn}</td><td>${r.out}</td><td><b>${r.close}</b></td><td><input type="number" style="width:70px" value="${r.act??''}" onchange="setStockActual('${r.it.id}',this.value)"></td><td style="color:${r.diff<0?'red':r.diff>0?'green':'inherit'}"><b>${r.diff===null?'':r.diff}</b></td></tr>`).join('')||'<tr><td colspan="7">لا توجد أصناف</td></tr>'}</table><small class="note">اكتب الكمية الفعلية اللي عدّيتها في المحل، والفرق هيظهر لوحده: بالسالب يعني ناقص، وبالموجب يعني زيادة.</small></div>`;
+ }
+
+ if(page==='team'){
+  const info=(shopInfo&&shopInfo.memberInfo)||{};
+  const mgrUid=Object.keys(info).find(u=>info[u].role==='manager');
+  const mgr=mgrUid?info[mgrUid]:(profile&&profile.role==='manager'?profile:null);
+  root.innerHTML=`<button class="secondary back" onclick="setPage('capital')">← رجوع للرئيسية</button><h2>👥 فريق المحل</h2>
+  <div class="card"><small class="muted">المدير</small><b style="display:block;font-size:23px">👑 ${esc(mgr?mgr.name:'')}</b><p class="muted">${esc(mgr?mgr.phone||'':'')}</p></div>
+  <h3>الأعضاء</h3><div id="teamList"></div>
+  ${profile&&profile.role==='manager'?`<div class="panel"><h3>إضافة عضو</h3><label>اسم العضو</label><input id="teamName" placeholder="الاسم"><label>رقم موبايله</label><input id="teamPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><label>رقم سري له</label><input id="teamPass" type="password" inputmode="numeric" placeholder="6 أرقام على الأقل"><button class="primary" style="width:100%" onclick="addTeamMember()">إضافة للفريق</button><p class="muted" id="teamMessage"></p></div>`:'<p class="muted">المدير بس هو اللي يضيف أو يوقف حد.</p>'}`;
+  renderTeam();
  }
  if(page==='reports'){
   const from=reportFrom?new Date(reportFrom+'T00:00:00').getTime():-Infinity;
@@ -452,7 +463,6 @@ header{background:linear-gradient(135deg,#0d3b2a,#17684a 60%,#1d7a56)!important;
 <button class="primary" style="width:100%" onclick="dailyReport()">📊 تقرير اليوم</button>
 <button class="secondary" style="width:100%" onclick="downloadBackup()">⬇️ تنزيل نسخة احتياطية</button>
 <label>استرجاع نسخة احتياطية</label><input type="file" accept=".json,application/json" onchange="restoreBackup(event)">
-<div id="teamSection" style="display:none"><h3>👥 فريق المحل</h3><p class="muted">انت المدير، وانت بس اللي تضيف الفريق أو توقف حد. الكل له نفس صلاحيات الشغل.</p><div id="teamList"></div><label>اسم العضو</label><input id="teamName" placeholder="الاسم"><label>رقم موبايله</label><input id="teamPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><label>كلمة سر مؤقتة له</label><input id="teamPass" type="password" placeholder="6 على الأقل"><button class="primary" style="width:100%" onclick="addTeamMember()">إضافة للفريق</button></div>
 <h3>تغيير كلمة السر</h3>
 <label>كلمة السر الحالية</label><input id="oldPin" type="password" inputmode="numeric">
 <label>كلمة السر الجديدة</label><input id="newPin" type="password" inputmode="numeric">
