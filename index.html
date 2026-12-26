@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 44 */
+/* وضوح الخطوط والأيقونات - نسخة 45 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -193,7 +193,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 44</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 45</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -406,7 +406,7 @@ function render(){
 <div class="hcard hcenter" onclick="debtTab='toShop';setPage('debts')"><span class="hico" style="background:#ede9fe">${svgIcon('book','#6a1b9a')}</span><b>الديون</b><small class="hdebt">🟢 ديون للمحل <b>${money(receivables)}</b></small><small class="hdebt">🔴 ديون على المحل <b>${money(payables)}</b></small></div>
 <div class="hcard" onclick="setPage('expenses')"><div class="hhead"><span class="hico" style="background:#ffedd5">${svgIcon('receipt','#ef6c00')}</span><div><b>المصروفات</b><small>إجمالي المصروفات</small></div></div><div class="hval">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</div></div><div class="hcard" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><div class="hhead"><span class="hico" style="background:#ccfbf1">${svgIcon('ret','#00838f')}</span><div><b>المرتجعات</b><small>مرتجع بيع</small></div></div></div><div class="hcard" onclick="setPage('reportshome')"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('chart','#1565c0')}</span><div><b>التقارير</b><small>ملخص أداء المحل</small></div></div></div><div class="hcard" onclick="setPage('stocktake')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('clip','#2e7d32')}</span><div><b>الجرد</b><small>جرد فترة معينة</small></div></div></div><div class="hcard hwide" onclick="setPage('team')"><div class="hhead"><span class="hico" style="background:#ede9fe">${svgIcon('users','#6a1b9a')}</span><div><b>فريق المحل</b><small>المدير والأعضاء</small></div></div></div>
 </div>
-<nav class="hnav"><button onclick="setPage('capital')" class="on">${svgIcon('home','#0b5d3b')}<small>الرئيسية</small></button><button onclick="setPage('stock')">${svgIcon('box','#1565c0')}<small>البضائع</small></button><button class="hplus" onclick="moveMode='out';setPage('moves')">+</button><button onclick="debtTab='toShop';setPage('debts')">${svgIcon('book','#6a1b9a')}<small>الديون</small></button><button onclick="setPage('settings')">•••<small>المزيد</small></button></nav>`;
+<nav class="hnav"><button id="reorderBtn" onclick="toggleReorder()">↕️<small>ترتيب الأيقونات</small></button></nav>`;
  }
  if(page==='inventory'){
   root.innerHTML=`<button class="secondary back" onclick="setPage('capital')">← رجوع للإجمالي العام لرأس المال</button><h2>إجمالي البضائع</h2><div class="grid"><div class="card tile main-tile" onclick="setPage('stock')"><span class="bigicon">🗂️</span><b>الأصناف</b><small>عرض الأقسام وإدارة الأصناف</small></div></div>`;
@@ -627,4 +627,37 @@ function whatsDebt(id){var d=db.debts.find(function(x){return x.id===id});if(!d)
 function lowStockAlert(){try{var low=lowStockItems();if(low.length&&!sessionStorage.getItem('lowAlertShown')){sessionStorage.setItem('lowAlertShown','1');alert('⚠️ تنبيه مخزون\nفيه '+low.length+' صنف قرب يخلص:\n'+low.slice(0,10).map(function(it){return '- '+it.name+' (الموجود '+it.qty+')'}).join('\n'))}}catch(e){}}
 setTimeout(lowStockAlert,2500);
 </script>
-<!--separate-moves--></body></html>
+<!--separate-moves--><script>
+let reorderMode=false;
+function tileKey(el){return (el.getAttribute('onclick')||el.id||el.textContent.trim().slice(0,20)).replace(/\s+/g,' ')}
+function initHomeTiles(){const root=document.getElementById('app');if(!root||page!=='capital'||document.getElementById('allTiles'))return;
+ const cap=root.querySelector('.hcapital'),search=root.querySelector('.hsearchwrap');
+ const tiles=[...root.querySelectorAll('.hsale,.hin,.hcard')];
+ const wrap=document.createElement('div');wrap.id='allTiles';wrap.className='hgrid';
+ if(cap){cap.classList.add('hwide');wrap.appendChild(cap)}
+ if(search){search.classList.add('hwide');wrap.appendChild(search)}
+ tiles.forEach(t=>wrap.appendChild(t));
+ root.querySelectorAll('.hgrid:not(#allTiles)').forEach(g=>g.remove());
+ const nav=root.querySelector('.hnav');root.insertBefore(wrap,nav);
+ try{const order=JSON.parse(localStorage.getItem('mashrouyTileOrder')||'[]');order.forEach(k=>{const el=[...wrap.children].find(e=>tileKey(e)===k);if(el)wrap.appendChild(el)})}catch(e){}
+ [...wrap.children].forEach(el=>{el.dataset.key=tileKey(el);el.addEventListener('click',e=>{if(reorderMode){e.preventDefault();e.stopPropagation()}},true)});
+}
+function saveTileOrder(){const w=document.getElementById('allTiles');if(w)localStorage.setItem('mashrouyTileOrder',JSON.stringify([...w.children].map(tileKey)))}
+function moveTile(btn,dir){const el=btn.closest('#allTiles>*');if(!el)return;if(dir<0&&el.previousElementSibling)el.parentNode.insertBefore(el,el.previousElementSibling);if(dir>0&&el.nextElementSibling)el.parentNode.insertBefore(el.nextElementSibling,el);saveTileOrder()}
+function toggleReorder(){reorderMode=!reorderMode;const w=document.getElementById('allTiles');const b=document.getElementById('reorderBtn');
+ if(b)b.innerHTML=reorderMode?'✅<small>تم الترتيب</small>':'↕️<small>ترتيب الأيقونات</small>';
+ if(!w)return;w.querySelectorAll('.mvbtns').forEach(x=>x.remove());
+ if(reorderMode)[...w.children].forEach(el=>{el.style.position='relative';const d=document.createElement('div');d.className='mvbtns';d.innerHTML='<button onclick="event.stopPropagation();moveTile(this,-1)">▲</button><button onclick="event.stopPropagation();moveTile(this,1)">▼</button>';el.appendChild(d)});
+ else saveTileOrder();}
+setInterval(()=>{if(page==='capital')initHomeTiles()},400);
+</script>
+<style>/*reorder v45*/
+header{background:radial-gradient(circle at 85% -40%,#0d3573 0,#06204a 50%,#031633 100%)!important}
+body,main{background:#041a3d!important}
+.hnav{justify-content:center!important;background:#041a3d!important}
+.hnav #reorderBtn{color:#f5c86b!important;border:1.5px solid #fff;border-radius:16px;padding:8px 26px;font-size:22px}
+#allTiles .hwide{grid-column:1/-1!important}
+.mvbtns{position:absolute;top:6px;left:6px;display:flex;gap:6px;z-index:3}
+.mvbtns button{background:#facc15!important;color:#041a3d!important;border:2px solid #fff!important;border-radius:10px!important;padding:6px 12px!important;font-size:18px!important;margin:0!important}
+</style>
+</body></html>
