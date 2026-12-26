@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 37 */
+/* وضوح الخطوط والأيقونات - نسخة 39 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -124,20 +124,13 @@ header p{font-size:16px!important}
 <body>
 <header><button onclick="openSettings()" style="position:absolute;left:14px;top:16px;background:#ffffff22;color:#fff;border:0;border-radius:50%!important;width:42px;height:42px;font-size:22px">⚙️</button><h1><span id="appLogo">🏪</span> <span id="appTitle">مشروعي</span></h1><p>إدارة محلك بسهولة ووضوح</p><div id="cloudStatus">وضع المعاينة — البيانات محفوظة على هذا الجهاز فقط</div></header>
 <div id="cloudGate"><div class="gate">
-<h2>🏪 مشروعي</h2><p>اكتب رقمك السري بس</p>
+<h2>🏪 مشروعي</h2><p>تسجيل الدخول برقم الموبايل والرقم السري</p>
+<div style="display:flex;gap:8px;margin:12px 0"><button id="roleManager" onclick="setLoginRole('manager')" style="flex:1">👑 دخول كمدير</button><button id="roleMember" onclick="setLoginRole('member')" style="flex:1">👥 دخول كعضو في فريق</button></div>
 <label>رقم الموبايل</label><input id="authPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
-<hr style="margin:16px 0;border:0;border-top:1px solid #e3eae5">
-<p><b>مدير ولسه معندكش محل؟</b> اعمل حسابك ومحلك:</p>
-<label>اسمك</label><input id="regName" placeholder="اسم المدير">
-<label>اسم المحل</label><input id="regShop" placeholder="اسم المحل">
-<label>رقم موبايلك</label><input id="regPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx">
-<label>رقم سري جديد</label><input id="regPass" type="password" placeholder="6 أرقام على الأقل">
-<button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button>
-<p class="muted">الفريق مبيعملش حساب من هنا، المدير هو اللي بيضيفه من أيقونة فريق المحل.</p>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 37</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 39</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -221,12 +214,16 @@ function cloudInit(){
  });
  }catch(e){document.getElementById('authMessage').textContent='خطأ في إعداد Firebase: '+e.message}
 }
+let loginRole='manager';
+function setLoginRole(r){loginRole=r;const m=document.getElementById('roleManager'),t=document.getElementById('roleMember');if(m){m.style.background=r==='manager'?'#0b5d3b':'#e3eefb';m.style.color=r==='manager'?'#fff':'#0b5d3b';m.style.border='0';m.style.borderRadius='14px';m.style.padding='14px';m.style.fontWeight='900';m.style.fontSize='17px'}if(t){t.style.background=r==='member'?'#0b5d3b':'#e3eefb';t.style.color=r==='member'?'#fff':'#0b5d3b';t.style.border='0';t.style.borderRadius='14px';t.style.padding='14px';t.style.fontWeight='900';t.style.fontSize='17px'}}
+function roleMismatch(p){if(!p)return false;const isMgr=p.role==='manager';return (loginRole==='manager')!==isMgr}
+setTimeout(()=>setLoginRole('manager'),0);
 async function cloudLogin(){document.getElementById('authMessage').textContent='جارٍ الدخول…';const phone=normPhone(document.getElementById('authPhone').value),pass=document.getElementById('authPass').value;
  if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('الرقم السري 6 أرقام على الأقل');
- if(localStorage.getItem('mashrouyPhone')===phone&&localStorage.getItem('mashrouyPassHash')===await passHash(pass)&&localStorage.getItem('mashrouyProfile')){profile=JSON.parse(localStorage.getItem('mashrouyProfile'));unlockGate();try{switchShop(profile.shopId)}catch(e){}setCloudStatus(navigator.onLine?'جارٍ الاتصال والمزامنة…':'مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');if(navigator.onLine&&cloudReady&&typeof firebase!=='undefined'){try{const cred=await firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass);cloudUser=cred.user;await loadProfile(cred.user);if(localStorage.getItem('pendingSync'))queueCloudSave()}catch(e){setCloudStatus('شغال على الجهاز — المزامنة واقفة: '+(e.code||e.message))}}return}
+ if(localStorage.getItem('mashrouyPhone')===phone&&localStorage.getItem('mashrouyPassHash')===await passHash(pass)&&localStorage.getItem('mashrouyProfile')){profile=JSON.parse(localStorage.getItem('mashrouyProfile'));if(roleMismatch(profile))return alert(loginRole==='manager'?'الحساب ده عضو في فريق مش مدير، اختار دخول كعضو في فريق':'الحساب ده مدير مش عضو، اختار دخول كمدير');unlockGate();try{switchShop(profile.shopId)}catch(e){}setCloudStatus(navigator.onLine?'جارٍ الاتصال والمزامنة…':'مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');if(navigator.onLine&&cloudReady&&typeof firebase!=='undefined'){try{const cred=await firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass);cloudUser=cred.user;await loadProfile(cred.user);if(localStorage.getItem('pendingSync'))queueCloudSave()}catch(e){setCloudStatus('شغال على الجهاز — المزامنة واقفة: '+(e.code||e.message))}}return}
  if(!navigator.onLine)return alert('الرقم السري غلط أو لسه مدخلتش على الجهاز ده بالنت قبل كده')
  if(!cloudReady||typeof firebase==='undefined')return alert('جارٍ الاتصال، استنى ثواني');
- try{const cred=await Promise.race([firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass),new Promise((_,rj)=>setTimeout(()=>rj(new Error('الاتصال طول قوي، جرّب تاني')),15000))]);cloudUser=cred.user;document.getElementById('authMessage').textContent='تم الدخول، جارٍ فتح المحل…';const p=await loadProfile(cred.user);if(!p){await firebase.auth().signOut();return alert('الحساب ده مش مربوط بمحل. لو انت من الفريق، المدير لازم يضيفك الأول')}await cacheCred(phone,pass);unlockGate()}
+ try{const cred=await Promise.race([firebase.auth().signInWithEmailAndPassword(phoneEmail(phone),pass),new Promise((_,rj)=>setTimeout(()=>rj(new Error('الاتصال طول قوي، جرّب تاني')),15000))]);cloudUser=cred.user;document.getElementById('authMessage').textContent='تم الدخول، جارٍ فتح المحل…';const p=await loadProfile(cred.user);if(p&&roleMismatch(p)){await firebase.auth().signOut();return alert(loginRole==='manager'?'الحساب ده عضو في فريق مش مدير، اختار دخول كعضو في فريق':'الحساب ده مدير مش عضو، اختار دخول كمدير')}if(!p){await firebase.auth().signOut();return alert('الحساب ده مش مربوط بمحل. لو انت من الفريق، المدير لازم يضيفك الأول')}await cacheCred(phone,pass);unlockGate()}
  catch(e){document.getElementById('authMessage').textContent='سبب الوقوف: '+(e.code||'')+' '+(e.message||e);alert(e.message&&e.message.includes('موقوف')?'حسابك موقوف من المدير':'معرفش يدخل، شوف سبب الوقوف مكتوب تحت خالص')}}
 async function cloudRegister(){const name=document.getElementById('regName').value.trim(),shop=document.getElementById('regShop').value.trim(),phone=normPhone(document.getElementById('regPhone').value),pass=document.getElementById('regPass').value;
  if(!name||!shop)return alert('اكتب اسمك واسم المحل');if(phone.length<10)return alert('اكتب رقم موبايل صحيح');if(pass.length<6)return alert('كلمة السر 6 على الأقل');
@@ -405,7 +402,8 @@ function render(){
   root.innerHTML=`<button class="secondary back" onclick="setPage('capital')">← رجوع للرئيسية</button><h2>👥 فريق المحل</h2>
   <div class="card"><small class="muted">المدير</small><b style="display:block;font-size:23px">👑 ${esc(mgr?mgr.name:'')}</b><p class="muted">${esc(mgr?mgr.phone||'':'')}</p></div>
   <h3>الأعضاء</h3><div id="teamList"></div>
-  ${profile&&profile.role==='manager'?`<div class="panel"><h3>إضافة عضو</h3><label>اسم العضو</label><input id="teamName" placeholder="الاسم"><label>رقم موبايله</label><input id="teamPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><label>رقم سري له</label><input id="teamPass" type="password" inputmode="numeric" placeholder="6 أرقام على الأقل"><button class="primary" style="width:100%" onclick="addTeamMember()">إضافة للفريق</button><p class="muted" id="teamMessage"></p></div>`:'<p class="muted">المدير بس هو اللي يضيف أو يوقف حد.</p>'}`;
+  ${profile&&profile.role==='manager'?`<div class="panel"><h3>إضافة عضو</h3><label>اسم العضو</label><input id="teamName" placeholder="الاسم"><label>رقم موبايله</label><input id="teamPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><label>رقم سري له</label><input id="teamPass" type="password" inputmode="numeric" placeholder="6 أرقام على الأقل"><button class="primary" style="width:100%" onclick="addTeamMember()">إضافة للفريق</button><p class="muted" id="teamMessage"></p></div>
+  <div class="panel"><h3>إنشاء حساب محل جديد</h3><p class="muted">مدير جديد بمحل منفصل وفريق لوحده</p><label>اسم المدير</label><input id="regName" placeholder="اسم المدير"><label>اسم المحل</label><input id="regShop" placeholder="اسم المحل"><label>رقم موبايل المدير</label><input id="regPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"><label>رقم سري جديد</label><input id="regPass" type="password" placeholder="6 أرقام على الأقل"><button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button></div>`:'<p class="muted">المدير بس هو اللي يضيف أو يوقف حد.</p>'}`;
   renderTeam();
  }
  if(page==='reportshome'){
