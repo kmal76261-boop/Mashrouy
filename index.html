@@ -42,6 +42,24 @@ small.note{display:block;color:var(--muted);line-height:1.7;margin-top:8px}
 hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #cfd8d2}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
+
+/* وضوح الخطوط والأيقونات - نسخة 18 */
+body{font-size:18px;line-height:1.6}
+header h1{font-size:30px}header p{font-size:16px}
+h2{font-size:25px}h3{font-size:21px}
+.tile{min-height:128px}.main-tile{min-height:142px;gap:9px}
+.main-tile .bigicon,.tile .bigicon{font-size:40px;line-height:1.1}
+.tile b{font-size:21px;font-weight:800;line-height:1.4;color:var(--text)}
+.tile small{font-size:15px;line-height:1.5;color:#43564b}
+.muted,small.note{font-size:15px;color:#43564b;line-height:1.6}
+label{font-size:17px;font-weight:700;color:var(--text)}
+input,select,textarea{font-size:18px;padding:13px;min-height:52px}
+button.primary,button.secondary,button.danger,button{font-size:18px;font-weight:700;padding:13px 16px}
+.card b,.row b{font-size:19px}
+.stat{font-size:27px!important}
+.pill{font-size:14px;font-weight:700;padding:5px 10px}
+.items-table{font-size:15px}.items-table td button{font-size:14px}
+.stock-alert{font-size:14px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -69,7 +87,7 @@ html,body{overscroll-behavior-y:none}
 <button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button>
 <p class="muted">الفريق مبيعملش حساب من هنا، المدير هو اللي بيضيفه من الإعدادات.</p>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 17</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 18</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#174d3b;background:#e6efe9;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
