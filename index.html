@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #cfd8d2}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 22 */
+/* وضوح الخطوط والأيقونات - نسخة 23 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -87,7 +87,7 @@ button.primary,button.secondary,button.danger,button{font-size:18px;font-weight:
 <button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button>
 <p class="muted">الفريق مبيعملش حساب من هنا، المدير هو اللي بيضيفه من أيقونة فريق المحل.</p>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 22</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 23</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#174d3b;background:#e6efe9;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -139,7 +139,7 @@ async function passHash(p){try{const b=await crypto.subtle.digest('SHA-256',new 
 async function cacheCred(phone,pass){localStorage.setItem('mashrouyPhone',normPhone(phone));localStorage.setItem('mashrouyPassHash',await passHash(pass));if(profile)localStorage.setItem('mashrouyProfile',JSON.stringify(profile))}
 function shopRef(){return firebase.firestore().collection('shops').doc(profile.shopId)}
 function switchShop(shopId){const k='mashrouy-'+shopId;if(KEY!==k){KEY=k;localStorage.setItem('mashrouyShopId',shopId);db=load();cloudLoaded=false;render()}}
-function renderTeam(){const list=document.getElementById('teamList');if(!list||!shopInfo)return;const info=shopInfo.memberInfo||{};const isMgr=profile&&profile.role==='manager';const uids=Object.keys(info).filter(u=>info[u].role!=='manager');list.innerHTML=uids.length?uids.map(uid=>{const m=info[uid],active=shopInfo.members&&shopInfo.members[uid]===true;return `<div class="card"><b>${esc(m.name||'')}</b><p class="muted">${esc(m.phone||'')} · ${active?'شغّال ✅':'موقوف ⛔'}</p>${isMgr?`<button class="secondary" onclick="toggleMember('${uid}',${active?'false':'true'})">${active?'إيقاف':'تشغيل'}</button>`:''}</div>`}).join(''):'<div class="empty">لسه مفيش أعضاء</div>'}
+function renderTeam(){const list=document.getElementById('teamList');if(!list||!shopInfo)return;const info=shopInfo.memberInfo||{};const isMgr=profile&&profile.role==='manager';const uids=Object.keys(info).filter(u=>info[u].role!=='manager');list.innerHTML=uids.length?uids.map(uid=>{const m=info[uid],active=shopInfo.members&&shopInfo.members[uid]===true;return `<div class="card"><b>${esc(m.name||'')}</b><p class="muted">${esc(m.phone||'')} · ${active?'شغّال ✅':'معطّل ⛔'}</p>${isMgr?`<div style="display:flex;gap:8px"><button class="secondary" style="flex:1" onclick="toggleMember('${uid}',${active?'false':'true'})">${active?'تعطيل':'تشغيل'}</button><button class="danger" style="flex:1" onclick="deleteMember('${uid}','${esc(m.name||'')}')">حذف</button></div>`:''}</div>`}).join(''):'<div class="empty">لسه مفيش أعضاء</div>'}
 async function setupShop(){switchShop(profile.shopId);const ref=shopRef();const snap=await ref.get();if(!snap.exists)throw new Error('المحل غير موجود');shopInfo=snap.data();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true))throw new Error('حسابك موقوف من المدير');if(shopInfo.name&&!localStorage.getItem('appName')){localStorage.setItem('appName',shopInfo.name);if(typeof loadAppIdentity==='function')loadAppIdentity()}
  const remote=shopInfo.data||null;cloudLoaded=true;
  if(hasData(remote)&&!hasData(db))applyRemote(remote);
@@ -205,6 +205,7 @@ async function addTeamMember(){if(!profile||profile.role!=='manager')return aler
  catch(e){if(tm)tm.textContent='سبب الوقوف: '+(e.code||'')+' '+(e.message||e);alert(e.code&&e.code.includes('wrong-password')||e.code&&e.code.includes('invalid-credential')?'الرقم ده له حساب برقم سري مختلف عن اللي كتبته':'تعذر الإضافة: '+(e.code||'')+' '+e.message)}
  if(secondary)secondary.delete().catch(()=>{})}
 async function toggleMember(uid,active){if(!profile||profile.role!=='manager')return;try{const upd={};upd['members.'+uid]=active;await shopRef().update(upd)}catch(e){alert('تعذر التنفيذ: '+e.message)}}
+async function deleteMember(uid,name){if(!profile||profile.role!=='manager')return;if(!confirm('تحذف '+name+' من الفريق خالص؟'))return;try{const upd={};upd['members.'+uid]=firebase.firestore.FieldValue.delete();upd['memberInfo.'+uid]=firebase.firestore.FieldValue.delete();await shopRef().update(upd);alert('تم حذف '+name)}catch(e){alert('تعذر الحذف: '+e.message)}}
 async function cloudLogout(){gateUnlocked=false;profile=null;cloudLoaded=false;if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}if(cloudReady&&typeof firebase!=='undefined')await firebase.auth().signOut();document.getElementById('cloudGate').style.display='grid';closeSettings()}
 window.addEventListener('online',()=>{setCloudStatus('النت رجع — جارٍ المزامنة…');if(cloudUser&&profile)setupShop().then(()=>queueCloudSave()).catch(()=>{})});
 window.addEventListener('offline',()=>setCloudStatus('مفيش إنترنت — شغال وبيحفظ على الجهاز'));
