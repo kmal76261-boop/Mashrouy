@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#174d3b">
+<meta name="theme-color" content="#0b3d91">
 <meta name="description" content="مشروعي لإدارة المحل والبضائع والديون">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>مشروعي</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Almarai:wght@400;700&family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#174d3b;--green2:#237454;--bg:#f3f6f4;--card:#fff;--line:#dce5df;--text:#17251e;--muted:#68766e;--red:#b42318}
+:root{--green:#0b3d91;--green2:#1565c0;--bg:#eef4fb;--card:#fff;--line:#d3e0f0;--text:#14213a;--muted:#5f7186;--red:#b42318}
 *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
 header{background:var(--green);color:white;padding:18px 16px 15px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
-header h1{margin:0;font-size:23px}header p{margin:6px 0 0;font-size:13px;color:#d7e9df}
+header h1{margin:0;font-size:23px}header p{margin:6px 0 0;font-size:13px;color:#cfe0f5}
 main{max-width:760px;margin:auto;padding:14px 12px 95px}
 h2{font-size:20px;margin:5px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:11px;box-shadow:0 1px 3px #10241808}
@@ -21,18 +21,18 @@ h2{font-size:20px;margin:5px 0 14px}.grid{display:grid;grid-template-columns:rep
 .stat{font-size:23px;color:var(--green);font-weight:bold}
 .capital-heading{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0 18px}
 .capital-heading .capital-icon{font-size:30px;line-height:1}
-.capital-heading .capital-total{font-size:19px;color:var(--green);font-weight:bold;background:#e6efe9;border-radius:10px;padding:7px 11px}
-label{display:block;font-size:13px;margin:10px 0 5px;color:#35483d}
-input,select,textarea{width:100%;border:1px solid #cbd8cf;border-radius:9px;padding:11px;font:inherit;background:white;color:var(--text);min-height:43px}
+.capital-heading .capital-total{font-size:19px;color:var(--green);font-weight:bold;background:#e3eefb;border-radius:10px;padding:7px 11px}
+label{display:block;font-size:13px;margin:10px 0 5px;color:#2f4258}
+input,select,textarea{width:100%;border:1px solid #c2d2e6;border-radius:9px;padding:11px;font:inherit;background:white;color:var(--text);min-height:43px}
 button.primary,button.secondary,button.danger{border:0;border-radius:9px;padding:11px 14px;font:inherit;cursor:pointer;margin-top:10px}
-button.primary{background:var(--green);color:white}button.secondary{background:#e6efe9;color:var(--green)}button.danger{background:#fff0ee;color:var(--red)}
+button.primary{background:var(--green);color:white}button.secondary{background:#e3eefb;color:var(--green)}button.danger{background:#fff0ee;color:var(--red)}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.item{border-bottom:1px solid var(--line);padding:11px 0}.item:last-child{border:0}
-.pill{display:inline-block;background:#e6efe9;color:var(--green);border-radius:20px;padding:4px 8px;font-size:11px}
+.pill{display:inline-block;background:#e3eefb;color:var(--green);border-radius:20px;padding:4px 8px;font-size:11px}
 .empty{padding:22px;text-align:center;color:var(--muted)}
 .items-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0 18px;-webkit-overflow-scrolling:touch}
 .items-table{width:100%;min-width:1080px;border-collapse:collapse;text-align:right;font-size:12px}
 .items-table th,.items-table td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
-.items-table th{background:#eaf1ec;color:var(--green);font-weight:bold;position:sticky;top:0}
+.items-table th{background:#e8f0fb;color:var(--green);font-weight:bold;position:sticky;top:0}
 .items-table tbody tr:last-child td{border-bottom:0}
 .items-table td button{font-size:11px;padding:7px 9px;margin:2px 0 2px 4px}
 .stock-alert{color:var(--red);font-weight:bold;font-size:11px;margin-top:5px}
@@ -40,18 +40,18 @@ button.primary{background:var(--green);color:white}button.secondary{background:#
 .hidden{display:none!important}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button{margin:0}
 small.note{display:block;color:var(--muted);line-height:1.7;margin-top:8px}
 hr{border:0;border-top:1px solid var(--line);margin:12px 0}
-body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #cfd8d2}.tabs button{border-radius:999px!important}
+body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 32 */
+/* وضوح الخطوط والأيقونات - نسخة 33 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
 .tile{min-height:128px}.main-tile{min-height:142px;gap:9px}
 .main-tile .bigicon,.tile .bigicon{font-size:40px;line-height:1.1}
 .tile b{font-size:21px;font-weight:800;line-height:1.4;color:var(--text)}
-.tile small{font-size:15px;line-height:1.5;color:#43564b}
-.muted,small.note{font-size:15px;color:#43564b;line-height:1.6}
+.tile small{font-size:15px;line-height:1.5;color:#3d4f66}
+.muted,small.note{font-size:15px;color:#3d4f66;line-height:1.6}
 label{font-size:17px;font-weight:700;color:var(--text)}
 input,select,textarea{font-size:18px;padding:13px;min-height:52px}
 button.primary,button.secondary,button.danger,button{font-size:18px;font-weight:700;padding:13px 16px}
@@ -65,12 +65,19 @@ button.primary,button.secondary,button.danger,button{font-size:18px;font-weight:
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
-#cloudGate{position:fixed;inset:0;z-index:99;background:#f3f6f4;display:grid;place-items:center;padding:18px}
-#cloudGate .gate{width:min(100%,430px);background:white;border:1px solid #dce5df;border-radius:16px;padding:20px;box-shadow:0 8px 30px #10241818}
-#cloudGate h2{color:#174d3b;margin-top:0}#cloudGate button{width:100%}
-#cloudStatus{font-size:12px;color:#d7e9df;margin-top:6px}
+#cloudGate{position:fixed;inset:0;z-index:99;background:#eef4fb;display:grid;place-items:center;padding:18px}
+#cloudGate .gate{width:min(100%,430px);background:white;border:1px solid #d3e0f0;border-radius:16px;padding:20px;box-shadow:0 8px 30px #10241818}
+#cloudGate h2{color:#0b3d91;margin-top:0}#cloudGate button{width:100%}
+#cloudStatus{font-size:12px;color:#cfe0f5;margin-top:6px}
 </style>
-</head>
+<style>/*bluehome v33*/
+.home-grid .main-tile{height:168px;min-height:168px;margin-bottom:0}
+.home-grid{gap:10px;margin-bottom:10px}
+.daily-actions{grid-template-columns:1fr 1fr!important}
+.sale-wide,.in-wide{min-height:104px}
+.icon-badge{width:52px!important;height:52px!important}
+.capital-big .top-icon{width:56px!important;height:56px!important;margin:0 auto}
+</style></head>
 <body>
 <header><button onclick="openSettings()" style="position:absolute;left:14px;top:16px;background:#ffffff22;color:#fff;border:0;border-radius:50%!important;width:42px;height:42px;font-size:22px">⚙️</button><h1><span id="appLogo">🏪</span> <span id="appTitle">مشروعي</span></h1><p>إدارة المحل والبضائع والديون</p><div id="cloudStatus">وضع المعاينة — البيانات محفوظة على هذا الجهاز فقط</div></header>
 <div id="cloudGate"><div class="gate">
@@ -87,9 +94,9 @@ button.primary,button.secondary,button.danger,button{font-size:18px;font-weight:
 <button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button>
 <p class="muted">الفريق مبيعملش حساب من هنا، المدير هو اللي بيضيفه من أيقونة فريق المحل.</p>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 32</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 33</p>
 </div></div>
-<div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#174d3b;background:#e6efe9;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
+<div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
 <script>
 let KEY='mashrouy-'+(localStorage.getItem('mashrouyShopId')||'guest');
@@ -272,11 +279,21 @@ function render(){
   const receivables=db.debts.filter(d=>d.side==='toShop').reduce((a,d)=>a+remaining(d),0);
   const payables=db.debts.filter(d=>d.side==='fromShop').reduce((a,d)=>a+remaining(d),0);
   const low=lowStockItems().length;
-  root.innerHTML=`<div class="capital-big"><span class="top-icon" style="background:#0b5d3b">💰</span><small>رأس المال</small><b>${money(totalCapital())}</b></div>
-  <div class="summary-strip"><div onclick="setPage('cash')" style="cursor:pointer"><span class="top-icon" style="background:#b8860b">💵</span><small>الرصيد كاش</small><b>${money(db.cashBalance)}</b></div><div><span class="top-icon" style="background:#1565c0">📦</span><small>قيمة البضائع</small><b>${money(inventoryValue('buy'))}</b></div><div onclick="debtTab='toShop';setPage('debts')" style="cursor:pointer"><span class="top-icon" style="background:#00897b">📒</span><small>ديون للمحل</small><b>${money(receivables)}</b></div></div>
-  <div class="daily-actions"><button class="sale-wide" onclick="moveMode='out';setPage('moves')">🛒 <b>بيع</b><small>وخروج من المخزون</small></button><button class="in-wide" onclick="moveMode='in';setPage('moves')">📥 <b>بضائع واردة</b><small>للمخزون</small></button></div><div style="margin:12px 0"><input id="homeSearch" autocomplete="off" placeholder="🔍 ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:16px;font-size:19px;border:2px solid var(--green);border-radius:14px"><div id="homeMatches"></div></div>
-  <div class="grid">
-<div class="card tile main-tile" onclick="setPage('stock')"><span class="icon-badge" style="background:#f59e0b">🗂️</span><b>الأصناف والأقسام</b><small>${db.items.length} صنف</small></div><div class="card tile main-tile" onclick="setPage('lowstock')"><span class="icon-badge" style="background:#e53935">🔔</span><b>تنبيه بانخفاض صنف</b><strong class="stat">${low} صنف</strong></div></div><div class="grid3"><div class="card tile small-tile" onclick="debtTab='fromShop';setPage('debts')"><span class="icon-badge" style="background:#c62828">📕</span><b>ديون على المحل</b><strong class="stat">${money(payables)}</strong></div><div class="card tile small-tile" onclick="setPage('expenses')"><span class="icon-badge" style="background:#6a1b9a">🧾</span><b>المصروفات</b><strong class="stat">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</strong></div><div class="card tile small-tile" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><span class="icon-badge" style="background:#ef6c00">↩️</span><b>المرتجعات</b><small>مرتجع بيع</small></div></div><div class="grid"><div class="card tile main-tile" onclick="setPage('reportshome')"><span class="icon-badge" style="background:#1565c0">📊</span><b>التقارير</b><small>اليومي وبالفترة</small></div></div><div class="grid"><div class="card tile main-tile" onclick="setPage('team')"><span class="icon-badge" style="background:#00838f">👥</span><b>فريق المحل</b><small>المدير والأعضاء</small></div><div class="card tile main-tile" onclick="setPage('stocktake')"><span class="icon-badge" style="background:#4527a0">🧮</span><b>الجرد</b><small>جرد فترة معينة</small></div></div>`;
+  root.innerHTML=`<div class="capital-big"><span class="top-icon" style="background:#0b3d91">💰</span><small>رأس المال</small><b>${money(totalCapital())}</b></div>
+  <div class="grid home-grid">
+  <div class="card tile main-tile" onclick="setPage('stock')"><span class="icon-badge" style="background:#1565c0">📦</span><b>البضائع</b><small>القيمة</small><strong class="stat">${money(inventoryValue('buy'))}</strong><small>${db.items.length} صنف</small></div>
+  <div class="card tile main-tile" onclick="setPage('cash')"><span class="icon-badge" style="background:#2e7d32">💵</span><b>الرصيد كاش</b><small>متاح الآن</small><strong class="stat">${money(db.cashBalance)}</strong><small>في الصندوق</small></div></div>
+  <div class="daily-actions"><button class="sale-wide" onclick="moveMode='out';setPage('moves')">🛒 <b>بيع</b><small>تسجيل عملية بيع جديدة</small></button><button class="in-wide" onclick="moveMode='in';setPage('moves')">🚚 <b>بضائع واردة</b><small>تسجيل شراء جديد</small></button></div>
+  <div style="margin:12px 0"><input id="homeSearch" autocomplete="off" placeholder="🔍 ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:16px;font-size:19px;border:2px solid #1565c0;border-radius:14px"><div id="homeMatches"></div></div>
+  <div class="grid home-grid">
+  <div class="card tile main-tile" onclick="setPage('lowstock')"><span class="icon-badge" style="background:#e53935">⚠️</span><b>تنبيه بانخفاض صنف</b><strong class="stat">${low} صنف</strong><small>يحتاج إعادة طلب</small></div>
+  <div class="card tile main-tile" onclick="debtTab='toShop';setPage('debts')"><span class="icon-badge" style="background:#6a1b9a">📒</span><b>الديون</b><small>ديون للمحل: <b>${money(receivables)}</b></small><small>ديون على المحل: <b>${money(payables)}</b></small></div>
+  <div class="card tile main-tile" onclick="setPage('expenses')"><span class="icon-badge" style="background:#ef6c00">🧾</span><b>المصروفات</b><strong class="stat">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</strong></div>
+  <div class="card tile main-tile" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><span class="icon-badge" style="background:#00838f">↩️</span><b>المرتجعات</b><small>مرتجع بيع</small></div>
+  <div class="card tile main-tile" onclick="setPage('reportshome')"><span class="icon-badge" style="background:#1565c0">📊</span><b>التقارير</b><small>اليومي وبالفترة</small></div>
+  <div class="card tile main-tile" onclick="setPage('stocktake')"><span class="icon-badge" style="background:#4527a0">🧮</span><b>الجرد</b><small>جرد فترة معينة</small></div>
+  <div class="card tile main-tile" onclick="setPage('team')"><span class="icon-badge" style="background:#283593">👥</span><b>فريق المحل</b><small>المدير والأعضاء</small></div>
+  </div>`;
  }
  if(page==='inventory'){
   root.innerHTML=`<button class="secondary back" onclick="setPage('capital')">← رجوع للإجمالي العام لرأس المال</button><h2>إجمالي البضائع</h2><div class="grid"><div class="card tile main-tile" onclick="setPage('stock')"><span class="bigicon">🗂️</span><b>الأصناف</b><small>عرض الأقسام وإدارة الأصناف</small></div></div>`;
@@ -294,14 +311,14 @@ function render(){
  }
  if(page==='categories'){
   root.innerHTML=`<h2>أقسام البضائع</h2><button class="secondary" onclick="setPage('stock')">رجوع لإجمالي البضائع</button><div class="panel"><label>اسم القسم الجديد</label><input id="catName" placeholder="اسم القسم"><button class="primary" onclick="addCategory()">إضافة قسم</button></div>
-  ${db.categories.map((c,i)=>`<div class="card item"><div class="row" style="align-items:center"><div style="width:64px;flex:0 0 64px;height:64px;border-radius:12px;background:#eaf1ec;display:grid;place-items:center;overflow:hidden">${db.categoryImages?.[i]?`<img src="${db.categoryImages[i]}" style="width:100%;height:100%;object-fit:cover">`:'<span style="font-size:28px">'+(db.categoryIcons?.[i]||'📁')+'</span>'}</div><div><b>${esc(c)}</b><label>تغيير صورة القسم</label><input type="file" accept="image/*" onchange="setCategoryImage(${i},this.files[0])"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button onclick="event.stopPropagation();setCategoryIcon(${i},'⚡')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">⚡</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'💡')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">💡</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔌')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔌</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔋')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔋</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔑')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔑</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🗝️')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🗝️</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔐')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔐</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🎨')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🎨</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🖌️')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🖌️</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔧')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔧</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🪛')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🪛</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔨')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔨</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'⚖️')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">⚖️</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'📏')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">📏</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🚰')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🚰</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🛠️')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🛠️</button></div></div></div><button class="secondary" onclick="renameCategory(${i})">إعادة تسمية</button><button class="danger" onclick="removeCategoryImage(${i})">إزالة الصورة</button></div>`).join('')}`;
+  ${db.categories.map((c,i)=>`<div class="card item"><div class="row" style="align-items:center"><div style="width:64px;flex:0 0 64px;height:64px;border-radius:12px;background:#e8f0fb;display:grid;place-items:center;overflow:hidden">${db.categoryImages?.[i]?`<img src="${db.categoryImages[i]}" style="width:100%;height:100%;object-fit:cover">`:'<span style="font-size:28px">'+(db.categoryIcons?.[i]||'📁')+'</span>'}</div><div><b>${esc(c)}</b><label>تغيير صورة القسم</label><input type="file" accept="image/*" onchange="setCategoryImage(${i},this.files[0])"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button onclick="event.stopPropagation();setCategoryIcon(${i},'⚡')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">⚡</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'💡')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">💡</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔌')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔌</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔋')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔋</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔑')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔑</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🗝️')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🗝️</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔐')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔐</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🎨')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🎨</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🖌️')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🖌️</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔧')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔧</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🪛')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🪛</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🔨')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🔨</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'⚖️')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">⚖️</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'📏')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">📏</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🚰')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🚰</button><button onclick="event.stopPropagation();setCategoryIcon(${i},'🛠️')" style="font-size:22px;background:#f0f0f0;padding:4px 10px">🛠️</button></div></div></div><button class="secondary" onclick="renameCategory(${i})">إعادة تسمية</button><button class="danger" onclick="removeCategoryImage(${i})">إزالة الصورة</button></div>`).join('')}`;
  }
  if(page==='items'){
   page='stock'; render(); return;
  }
  if(page==='stock'){
   if(currentCat===null){
-   root.innerHTML=`<button class="secondary back" onclick="setPage('inventory')">← رجوع لإجمالي البضائع</button><h2>الأصناف</h2><div class="panel"><b>إجمالي قيمة البضاعة الموجودة</b><div class="grid" style="margin-top:10px"><div class="card"><small class="muted">إجمالي المخزون بسعر التكلفة</small><div class="stat">${money(inventoryValue('buy'))}</div></div></div><small class="note">إجمالي قيمة المخزون محسوب بسعر التكلفة (متوسط تكلفة شراء الكميات الموجودة). سعر الشراء الحالي هو آخر سعر شراء مسجل، ويظل سعر البيع ظاهرًا داخل بيانات كل صنف دون جمعه ضمن إجمالي المخزون.</small></div><p class="muted">اختر القسم لعرض أصنافه وإضافة أصناف جديدة.</p><button class="secondary" onclick="setPage('categories')">إدارة الأقسام وإعادة التسمية</button><div class="grid" style="margin-top:12px">${db.categories.map((c,i)=>`<div class="card tile" onclick="openCategory(${i})"><span style="display:block;width:62px;height:62px;border-radius:12px;overflow:hidden;background:#eaf1ec;display:grid;place-items:center">${db.categoryImages?.[i]?`<img src="${db.categoryImages[i]}" style="width:100%;height:100%;object-fit:cover">`:`<span style="font-size:29px">${db.categoryIcons?.[i]||(c.includes('كهرب')?'⚡':c.includes('مفاتيح')?'🔑':c.includes('بويات')||c.includes('حديد')?'🎨':i===meterCategoryIndex()?'📏':i===weightCategoryIndex()?'⚖️':'📁')}</span>`}</span><b>${esc(c)}</b><small>عدد الأصناف: ${db.items.filter(it=>Number(it.cat)===i).length}</small><small style="display:block;margin-top:5px;font-weight:700;color:var(--green)">إجمالي الشراء: ${money(db.items.filter(it=>Number(it.cat)===i).reduce((sum,it)=>sum+itemStockValue(it),0))}</small></div>`).join('')}</div>`;
+   root.innerHTML=`<button class="secondary back" onclick="setPage('inventory')">← رجوع لإجمالي البضائع</button><h2>الأصناف</h2><div class="panel"><b>إجمالي قيمة البضاعة الموجودة</b><div class="grid" style="margin-top:10px"><div class="card"><small class="muted">إجمالي المخزون بسعر التكلفة</small><div class="stat">${money(inventoryValue('buy'))}</div></div></div><small class="note">إجمالي قيمة المخزون محسوب بسعر التكلفة (متوسط تكلفة شراء الكميات الموجودة). سعر الشراء الحالي هو آخر سعر شراء مسجل، ويظل سعر البيع ظاهرًا داخل بيانات كل صنف دون جمعه ضمن إجمالي المخزون.</small></div><p class="muted">اختر القسم لعرض أصنافه وإضافة أصناف جديدة.</p><button class="secondary" onclick="setPage('categories')">إدارة الأقسام وإعادة التسمية</button><div class="grid" style="margin-top:12px">${db.categories.map((c,i)=>`<div class="card tile" onclick="openCategory(${i})"><span style="display:block;width:62px;height:62px;border-radius:12px;overflow:hidden;background:#e8f0fb;display:grid;place-items:center">${db.categoryImages?.[i]?`<img src="${db.categoryImages[i]}" style="width:100%;height:100%;object-fit:cover">`:`<span style="font-size:29px">${db.categoryIcons?.[i]||(c.includes('كهرب')?'⚡':c.includes('مفاتيح')?'🔑':c.includes('بويات')||c.includes('حديد')?'🎨':i===meterCategoryIndex()?'📏':i===weightCategoryIndex()?'⚖️':'📁')}</span>`}</span><b>${esc(c)}</b><small>عدد الأصناف: ${db.items.filter(it=>Number(it.cat)===i).length}</small><small style="display:block;margin-top:5px;font-weight:700;color:var(--green)">إجمالي الشراء: ${money(db.items.filter(it=>Number(it.cat)===i).reduce((sum,it)=>sum+itemStockValue(it),0))}</small></div>`).join('')}</div>`;
   }else{
    const c=db.categories[currentCat];
    root.innerHTML=`<button class="secondary" onclick="currentCat=null;render()">← كل الأقسام</button><h2>${esc(c||'القسم')}</h2>
@@ -428,8 +445,8 @@ function moveStock(){const it=selectedMoveItem,rawQ=Number(document.getElementBy
 if('serviceWorker' in navigator){const swMsg=s=>{const e=document.getElementById('swStatus');if(e)e.textContent=s};navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).then(()=>navigator.serviceWorker.ready).then(()=>swMsg(navigator.serviceWorker.controller?'✅ جاهز يفتح بدون نت':'⏳ اتحفظ، اقفل وافتح مرة بالنت وبعدين جرّب بدون نت')).catch(()=>swMsg('❌ ملف sw.js مش موجود جنب index.html'))}else{const e=document.getElementById('swStatus');if(e)e.textContent='❌ افتح من كروم عشان يشتغل بدون نت'}
 render();cloudInit();if(typeof loadAppIdentity==='function')loadAppIdentity();
 </script>
-<style>/*homefinal*/.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.summary-strip>div{background:#fff;border-radius:14px;padding:10px 6px;text-align:center;box-shadow:0 3px 12px #00000012}.summary-strip small{display:block;color:#666;font-size:11px}.summary-strip b{font-size:14px;color:#0b5d3b}.daily-actions{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:12px}.sale-wide{width:100%;border:0;border-radius:18px;background:#0b5d3b;color:#fff;padding:20px 8px;font-size:28px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.sale-wide b{font-size:23px}.sale-wide small{font-size:12px;opacity:.9}.in-wide{border:0;border-radius:18px;background:#1565c0;color:#fff;font-size:26px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.in-wide b{font-size:19px}.in-wide small{font-size:11px;opacity:.9}.icon-badge{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}.alert-tile{outline:2px solid #e53935}</style><style>/*capbig*/.capital-big{background:#fff;border-radius:18px;box-shadow:0 4px 16px #00000014;padding:16px;text-align:center;margin:10px 0 8px}.capital-big .top-icon{width:52px;height:52px;font-size:28px;border-radius:16px}.capital-big small{display:block;font-size:16px;font-weight:bold;color:#000}.capital-big b{display:block;font-size:28px;font-weight:900;color:#000;margin-top:4px}.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.summary-strip>div{background:#fff;border-radius:14px;padding:12px 4px;text-align:center;box-shadow:0 3px 12px #00000012}.summary-strip small{display:block;font-size:14px;font-weight:bold;color:#000}.summary-strip b{font-size:20px;font-weight:900;color:#000}.top-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 5px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.small-tile{min-height:112px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.small-tile b{font-size:13px}.small-tile .icon-badge{width:40px;height:40px;font-size:21px}</style><style>/*widecolor2*/
-.capital-big{background:#dff2e4!important;border-color:#bfe3cc!important}
+<style>/*homefinal*/.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.summary-strip>div{background:#fff;border-radius:14px;padding:10px 6px;text-align:center;box-shadow:0 3px 12px #00000012}.summary-strip small{display:block;color:#666;font-size:11px}.summary-strip b{font-size:14px;color:#0b3d91}.daily-actions{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:12px}.sale-wide{width:100%;border:0;border-radius:18px;background:#0b3d91;color:#fff;padding:20px 8px;font-size:28px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.sale-wide b{font-size:23px}.sale-wide small{font-size:12px;opacity:.9}.in-wide{border:0;border-radius:18px;background:#1565c0;color:#fff;font-size:26px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.in-wide b{font-size:19px}.in-wide small{font-size:11px;opacity:.9}.icon-badge{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}.alert-tile{outline:2px solid #e53935}</style><style>/*capbig*/.capital-big{background:#fff;border-radius:18px;box-shadow:0 4px 16px #00000014;padding:16px;text-align:center;margin:10px 0 8px}.capital-big .top-icon{width:52px;height:52px;font-size:28px;border-radius:16px}.capital-big small{display:block;font-size:16px;font-weight:bold;color:#000}.capital-big b{display:block;font-size:28px;font-weight:900;color:#000;margin-top:4px}.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.summary-strip>div{background:#fff;border-radius:14px;padding:12px 4px;text-align:center;box-shadow:0 3px 12px #00000012}.summary-strip small{display:block;font-size:14px;font-weight:bold;color:#000}.summary-strip b{font-size:20px;font-weight:900;color:#000}.top-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin:0 auto 5px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.small-tile{min-height:112px;padding:10px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.small-tile b{font-size:13px}.small-tile .icon-badge{width:40px;height:40px;font-size:21px}</style><style>/*widecolor2*/
+.capital-big{background:#dbeafe!important;border-color:#bfdbfe!important}
 .summary-strip>div:nth-child(1){background:#fdf0d3!important}
 .summary-strip>div:nth-child(2){background:#ddeefb!important}
 .summary-strip>div:nth-child(3){background:#d9f2ee!important}
@@ -446,18 +463,18 @@ main>div:nth-of-type(6)>.tile:nth-child(2){background:#e4e7f8!important}
 .small-tile .icon-badge{width:74px}
 </style>
 <style>/*beauty*/
-body{background:linear-gradient(180deg,#eef6f1 0,#f7faf8 260px,#f3f6f4 100%)!important}
-header{background:linear-gradient(135deg,#0d3b2a,#17684a 60%,#1d7a56)!important;border-radius:0 0 26px 26px;box-shadow:0 8px 22px #0d3b2a33}
-.capital-big{background:linear-gradient(135deg,#e6f5ea,#cdeed9)!important;border:1px solid #b7dfc4!important;border-top:4px solid #c9a227!important;border-radius:22px;box-shadow:0 8px 20px #0b5d3b1f}
-.summary-strip>div,.card.tile{border-radius:20px!important;box-shadow:0 5px 14px #173d2b14!important;border:1px solid #ffffffcc!important}
+body{background:linear-gradient(180deg,#e8f1fc 0,#f5f9fe 260px,#eef4fb 100%)!important}
+header{background:linear-gradient(135deg,#082c66,#0d47a1 60%,#1565c0)!important;border-radius:0 0 26px 26px;box-shadow:0 8px 22px #082c6633}
+.capital-big{background:linear-gradient(135deg,#e3eefb,#c7defc)!important;border:1px solid #a9c8f5!important;border-top:4px solid #c9a227!important;border-radius:22px;box-shadow:0 8px 20px #0b3d911f}
+.summary-strip>div,.card.tile{border-radius:20px!important;box-shadow:0 5px 14px #0a2a5e14!important;border:1px solid #ffffffcc!important}
 .top-icon,.icon-badge{border-radius:16px;box-shadow:inset 0 2px 0 #ffffff55,0 5px 10px #00000026}
-.sale-wide{background:linear-gradient(135deg,#0b5d3b,#12805a)!important;box-shadow:0 8px 18px #0b5d3b33}
+.sale-wide{background:linear-gradient(135deg,#0b3d91,#1e88e5)!important;box-shadow:0 8px 18px #0b3d9133}
 .in-wide{background:linear-gradient(135deg,#1565c0,#1e88e5)!important;box-shadow:0 8px 18px #1565c033}
 .sale-wide,.in-wide{border-radius:20px!important}
 .card.tile:active,.summary-strip>div:active,.sale-wide:active,.in-wide:active{transform:scale(.98)}
 .card.tile,.summary-strip>div,.sale-wide,.in-wide{transition:transform .12s}
 </style><div id="settingsModal" style="display:none;position:fixed;inset:0;z-index:100;background:#0008;place-items:center;padding:18px"><div style="background:#fff;border-radius:16px;padding:20px;width:min(100%,430px);max-height:90vh;overflow:auto">
-<button onclick="closeSettings()" style="background:#e6efe9;color:var(--green);font-weight:bold">⬅️ رجوع للبرنامج</button>
+<button onclick="closeSettings()" style="background:#e3eefb;color:var(--green);font-weight:bold">⬅️ رجوع للبرنامج</button>
 <h2>⚙️ الإعدادات</h2>
 <h3>حجم الخط</h3><input type="range" id="fontRange" min="13" max="22" oninput="applyFont(this.value)">
 <h3>حجم الأرقام</h3><input type="range" id="numRange" min="16" max="38" oninput="applyNum(this.value)">
