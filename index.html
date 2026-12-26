@@ -69,7 +69,7 @@ html,body{overscroll-behavior-y:none}
 <button class="secondary" style="width:100%" onclick="cloudRegister()">إنشاء حساب ومحل جديد</button>
 <p class="muted">الفريق مبيعملش حساب من هنا، المدير هو اللي بيضيفه من الإعدادات.</p>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 17</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#174d3b;background:#e6efe9;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -122,7 +122,7 @@ async function cacheCred(phone,pass){localStorage.setItem('mashrouyPhone',normPh
 function shopRef(){return firebase.firestore().collection('shops').doc(profile.shopId)}
 function switchShop(shopId){const k='mashrouy-'+shopId;if(KEY!==k){KEY=k;localStorage.setItem('mashrouyShopId',shopId);db=load();cloudLoaded=false;render()}}
 function renderTeam(){const sec=document.getElementById('teamSection');if(!sec)return;const isMgr=profile&&profile.role==='manager';sec.style.display=isMgr?'':'none';if(!isMgr||!shopInfo)return;const info=shopInfo.memberInfo||{};document.getElementById('teamList').innerHTML=Object.keys(info).map(uid=>{const m=info[uid],active=shopInfo.members&&shopInfo.members[uid]===true;return `<div class="card"><b>${esc(m.name||'')}</b> ${m.role==='manager'?'(المدير)':''}<p class="muted">${esc(m.phone||'')} · ${active?'شغّال':'موقوف'}</p>${m.role!=='manager'?`<button class="secondary" onclick="toggleMember('${uid}',${active?'false':'true'})">${active?'إيقاف':'تشغيل'}</button>`:''}</div>`}).join('')}
-async function setupShop(){switchShop(profile.shopId);const ref=shopRef();const snap=await ref.get();if(!snap.exists)throw new Error('المحل غير موجود');shopInfo=snap.data();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true))throw new Error('حسابك موقوف من المدير');if(shopInfo.name&&!localStorage.getItem('appName')){localStorage.setItem('appName',shopInfo.name);loadAppIdentity()}
+async function setupShop(){switchShop(profile.shopId);const ref=shopRef();const snap=await ref.get();if(!snap.exists)throw new Error('المحل غير موجود');shopInfo=snap.data();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true))throw new Error('حسابك موقوف من المدير');if(shopInfo.name&&!localStorage.getItem('appName')){localStorage.setItem('appName',shopInfo.name);if(typeof loadAppIdentity==='function')loadAppIdentity()}
  const remote=shopInfo.data||null;cloudLoaded=true;
  if(hasData(remote)&&!hasData(db))applyRemote(remote);
  else if(hasData(db)&&!hasData(remote))queueCloudSave();
@@ -140,13 +140,13 @@ function printStock(){const w=window.open('','_blank');w.document.write(`<html d
 function saveStock(){const rows=stockRows();const csv='\ufeffالصنف,أول المدة,وارد,بيع,آخر المدة,الفعلي,الفرق\n'+rows.map(r=>[r.it.name,r.open,r.inn,r.out,r.close,r.act??'',r.diff??''].join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='جرد-'+stockFrom+'-'+stockTo+'.csv';a.click()}
 function cloudInit(){
  if(typeof firebase==='undefined'){setCloudStatus('مفيش إنترنت — شغال على الجهاز وهيزامن لما النت يرجع');return}
- try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);cloudReady=true;
+ try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);cloudReady=true;firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});try{firebase.firestore().enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
  const savedPhone=localStorage.getItem('mashrouyPhone');if(savedPhone)document.getElementById('authPhone').value=savedPhone;
  firebase.auth().onAuthStateChanged(async user=>{
   cloudUser=user||null;
   if(!user){if(!isUnlocked())document.getElementById('cloudGate').style.display='grid';setCloudStatus('غير مسجل الدخول');if(cloudUnsubscribe){cloudUnsubscribe();cloudUnsubscribe=null}return}
   if(registering)return;
-  try{const p=await loadProfile(user);if(!p)setCloudStatus('الحساب غير مربوط بمحل')}catch(e){setCloudStatus('خطأ في الاتصال: '+e.message)}
+  try{const p=await loadProfile(user);if(p){unlockGate();if(localStorage.getItem('pendingSync'))queueCloudSave()}else setCloudStatus('الحساب غير مربوط بمحل')}catch(e){setCloudStatus('خطأ في الاتصال: '+e.message)}
  });
  }catch(e){document.getElementById('authMessage').textContent='خطأ في إعداد Firebase: '+e.message}
 }
@@ -185,7 +185,7 @@ async function cloudLogout(){gateUnlocked=false;profile=null;cloudLoaded=false;i
 window.addEventListener('online',()=>{setCloudStatus('النت رجع — جارٍ المزامنة…');if(cloudUser&&profile)setupShop().then(()=>queueCloudSave()).catch(()=>{})});
 window.addEventListener('offline',()=>setCloudStatus('مفيش إنترنت — شغال وبيحفظ على الجهاز'));
 function queueCloudSave(){
- if(applyingCloud||!cloudLoaded)return;if(!navigator.onLine){setCloudStatus('مفيش إنترنت — شغال وبيحفظ على الجهاز، وهيزامن لما النت يرجع');return}if(!cloudUser||!cloudReady||!profile)return;
+ if(applyingCloud)return;if(!cloudLoaded){setCloudStatus('محفوظ على الجهاز — المزامنة هتتم أول ما الاتصال يجهز');return}if(!navigator.onLine){setCloudStatus('مفيش إنترنت — شغال وبيحفظ على الجهاز، وهيزامن لما النت يرجع');return}if(!cloudUser||!cloudReady||!profile)return;
  clearTimeout(cloudWriteTimer);setCloudStatus('جارٍ تجهيز المزامنة…');
  cloudWriteTimer=setTimeout(async()=>{
   try{const ref=shopRef();const snap=await ref.get();const remote=snap.exists?snap.data().data:null;
