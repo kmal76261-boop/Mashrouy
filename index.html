@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 63 */
+/* وضوح الخطوط والأيقونات - نسخة 64 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -193,7 +193,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 63</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 64</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -395,7 +395,8 @@ function render(){
   const payables=db.debts.filter(d=>d.side==='fromShop').reduce((a,d)=>a+remaining(d),0);
   const low=lowStockItems().length;
   root.innerHTML=`<div class="hcapital"><span class="capdeco"><svg viewBox="0 0 150 120" fill="none" stroke="#d9a441" stroke-width="1.6"><circle cx="18" cy="60" r="52" opacity=".5"/><circle cx="18" cy="60" r="40" opacity=".4"/><circle cx="18" cy="60" r="28" opacity=".35"/><path d="M28 88l14-16 10 8 16-22" opacity=".8"/><rect x="86" y="52" width="7" height="34" opacity=".7"/><rect x="98" y="40" width="7" height="46" opacity=".7"/><rect x="110" y="60" width="7" height="26" opacity=".7"/><circle cx="42" cy="98" r="13" opacity=".9"/><text x="42" y="104" text-anchor="middle" font-size="15" fill="#d9a441" stroke="none">$</text><ellipse cx="78" cy="104" rx="14" ry="5" opacity=".8"/><ellipse cx="78" cy="96" rx="14" ry="5" opacity=".8"/><ellipse cx="78" cy="88" rx="14" ry="5" opacity=".8"/><rect x="96" y="14" width="20" height="20" rx="3" opacity=".7"/><path d="M100 30l5-7 4 4 4-6" opacity=".8"/></svg></span><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('bag','#ffffff')}</span><div><b>رأس المال</b><small>إجمالي رأس المال الحالي</small></div></div><div class="hcapval">${money(totalCapital())}</div></div>
-<div class="hsearchwrap" style="margin:0 0 10px"><input id="homeSearch" autocomplete="off" placeholder="🔍 ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:14px 16px;font-size:17px;border:1px solid #c7d7ee;border-radius:16px;background:#fff"><div id="homeMatches"></div>
+<div class="hsearchwrap" style="margin:0 0 10px"><input id="homeSearch" autocomplete="off" placeholder="🔍 ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:14px 16px;font-size:17px;border:1px solid #c7d7ee;border-radius:16px;background:#fff"><div id="homeMatches"></div></div>
+<div class="hgrid">
 <button class="hsale" style="--c:#f97316" onclick="moveMode='out';setPage('moves')"><span class="hico" style="background:#ffffff33">${svgIcon('cart','#ffffff')}</span><span><b>بيع</b><small>تسجيل عملية بيع جديدة</small></span></button>
 <button class="hin" style="--c:#f97316" onclick="moveMode='in';setPage('moves')"><span class="hico" style="background:#dbeafe">${svgIcon('truck','#0b5d3b')}</span><span><b>بضائع واردة</b><small>إضافة بضاعة جديدة</small></span></button>
 
