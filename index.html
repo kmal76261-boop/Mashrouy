@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 60 */
+/* وضوح الخطوط والأيقونات - نسخة 61 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -193,7 +193,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 60</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 61</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -395,7 +395,7 @@ function render(){
   const payables=db.debts.filter(d=>d.side==='fromShop').reduce((a,d)=>a+remaining(d),0);
   const low=lowStockItems().length;
   root.innerHTML=`<div class="hcapital"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('bag','#ffffff')}</span><div><b>رأس المال</b><small>إجمالي رأس المال الحالي</small></div></div><div class="hcapval">${money(totalCapital())}</div></div>
-<div class="hsearchwrap" style="margin:0 0 10px"><input id="homeSearch" autocomplete="off" placeholder="ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:14px 16px;font-size:17px;border:1px solid #c7d7ee;border-radius:16px;background:#fff"><div id="homeMatches"></div></div>
+<div class="hsearchwrap" style="margin:0 0 10px"><input id="homeSearch" autocomplete="off" placeholder="🔍 ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:14px 16px;font-size:17px;border:1px solid #c7d7ee;border-radius:16px;background:#fff"><div id="homeMatches"></div></div>
 <div class="hgrid">
 <button class="hsale" style="--c:#f97316" onclick="moveMode='out';setPage('moves')"><span class="hico" style="background:#ffffff33">${svgIcon('cart','#ffffff')}</span><span><b>بيع</b><small>تسجيل عملية بيع جديدة</small></span></button>
 <button class="hin" style="--c:#f97316" onclick="moveMode='in';setPage('moves')"><span class="hico" style="background:#dbeafe">${svgIcon('truck','#0b5d3b')}</span><span><b>بضائع واردة</b><small>إضافة بضاعة جديدة</small></span></button>
@@ -749,20 +749,19 @@ main{padding:8px 12px 30px!important}
 .hico{width:58px!important;height:58px!important;min-width:58px!important}
 body{background:radial-gradient(2px 2px at 12% 18%,#f5c86b99,transparent 60%),radial-gradient(1.5px 1.5px at 85% 9%,#f5c86b88,transparent 60%),radial-gradient(2px 2px at 70% 32%,#f5c86b77,transparent 60%),radial-gradient(1.5px 1.5px at 25% 55%,#f5c86b88,transparent 60%),radial-gradient(2px 2px at 92% 68%,#f5c86b77,transparent 60%),linear-gradient(180deg,#041a3d,#020d21)!important;background-attachment:fixed!important}
 </style>
-<style>/*bigger brighter text v60*/
-.hcapital b,.hcard b,.hin b,.hsale b{font-size:29px!important;color:#ffe082!important}
-.hcapital small,.hcard small,.hin small,.hsale small{font-size:16px!important;color:#fff!important}
-.hcapval{font-size:36px!important;color:#ffe082!important}
-.hval{font-size:30px!important;color:#ffe082!important}
-header h1{font-size:36px!important;color:#ffe082!important}
-header p{font-size:17px!important}
-#homeSearch{font-size:19px!important;padding:16px!important}
-</style>
-<style>/*bigger icons v60*/
-.hico{width:72px!important;height:72px!important;min-width:72px!important}
-.hico svg{width:40px!important;height:40px!important}
-.hico svg *{stroke-width:2.1!important}
-.hcapital .hico{width:84px!important;height:84px!important;min-width:84px!important}
-.hcapital .hico svg{width:48px!important;height:48px!important}
+<style>/*full width tiles v61*/
+.hgrid{grid-template-columns:1fr!important;gap:10px!important}
+.hcard{display:flex!important;align-items:center!important;gap:12px!important}
+.hcard .hhead{flex:1}
+.hcard .hval{margin:0!important;margin-inline-start:auto!important;padding-left:26px}
+.hcard .hsub{position:absolute;bottom:10px;right:100px}
+.hcenter .hpill{margin-inline-start:auto!important}
+.hcapital{overflow:hidden!important}
+.hcapital::before{content:'🪙';position:absolute;left:6px;bottom:-14px;font-size:84px;opacity:.28;filter:sepia(1) saturate(3) hue-rotate(5deg)}
+.hcapital::after{content:'📈';position:absolute;left:74px;top:8px;font-size:40px;opacity:.25;filter:sepia(1) saturate(3)}
+.hsearchwrap{position:relative}
+.hsearchwrap::after{content:'🎚️';position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#0a2450;border-radius:10px;padding:6px 9px;font-size:17px;pointer-events:none}
+#homeSearch{padding-left:58px!important}
+header h1{text-shadow:0 2px 10px #f5c86b55,-38px 14px 0 -6px #f5c86b00}
 </style>
 </body></html>
