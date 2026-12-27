@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 54 */
+/* وضوح الخطوط والأيقونات - نسخة 56 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -193,7 +193,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 54</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 56</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -667,6 +667,21 @@ body,main{background:radial-gradient(circle at 85% -10%,#3d1470 0,#22084a 55%)!i
 header{background:radial-gradient(circle at 85% -40%,#3d1470 0,#22084a 55%,#160430 100%)!important}
 .hsale{background:linear-gradient(145deg,#8fd0f5,#5aa9e6)!important;border:3px solid #cfeaff!important;color:#fff!important;box-shadow:0 8px 22px #5aa9e655!important}
 .hsale b{color:#f5c86b!important}
+.hsale small{color:#fff!important}
+.hsale .hico{border:2.5px solid #fff!important;background:#ffffff22!important}
+.hsale .hico svg *{stroke:#fff!important}
+</style>
+<style>/*header text v55*/
+header h1{color:#fff!important}
+header p{color:#f5c86b!important}
+header #cloudStatus,header small{color:#e9d5ff!important}
+</style>
+<style>/*header gold + light green sale v56*/
+header h1{color:#f5c86b!important}
+header p{color:#fff!important}
+header #cloudStatus,header small{color:#e9d5ff!important}
+.hsale{background:linear-gradient(145deg,#4ade80,#22c55e)!important;border:3px solid #bbf7d0!important;box-shadow:0 8px 22px #22c55e55!important}
+.hsale b{color:#fff!important}
 .hsale small{color:#fff!important}
 .hsale .hico{border:2.5px solid #fff!important;background:#ffffff22!important}
 .hsale .hico svg *{stroke:#fff!important}
