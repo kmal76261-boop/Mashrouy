@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 58 */
+/* وضوح الخطوط والأيقونات - نسخة 59 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -193,7 +193,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 58</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 59</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -397,7 +397,7 @@ function render(){
   root.innerHTML=`<div class="hcapital"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('bag','#ffffff')}</span><div><b>رأس المال</b><small>إجمالي رأس مال المحل</small></div></div><div class="hcapval">${money(totalCapital())}</div></div>
 <div class="hsearchwrap" style="margin:0 0 10px"><input id="homeSearch" autocomplete="off" placeholder="ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:14px 16px;font-size:17px;border:1px solid #c7d7ee;border-radius:16px;background:#fff"><div id="homeMatches"></div></div>
 <div class="hgrid">
-<button class="hsale" style="--c:#22c55e" onclick="moveMode='out';setPage('moves')"><span class="hico" style="background:#ffffff33">${svgIcon('cart','#ffffff')}</span><span><b>بيع</b><small>تسجيل عملية بيع جديدة</small></span></button>
+<button class="hsale" style="--c:#f97316" onclick="moveMode='out';setPage('moves')"><span class="hico" style="background:#ffffff33">${svgIcon('cart','#ffffff')}</span><span><b>بيع</b><small>تسجيل عملية بيع جديدة</small></span></button>
 <button class="hin" style="--c:#f97316" onclick="moveMode='in';setPage('moves')"><span class="hico" style="background:#dbeafe">${svgIcon('truck','#0b5d3b')}</span><span><b>بضائع واردة</b><small>تسجيل شراء جديد</small></span></button>
 </div>
 <div class="hgrid">
@@ -710,5 +710,27 @@ header #cloudStatus{color:#cfe0f5!important}
 #homeSearch{background:linear-gradient(145deg,#fde047,#facc15)!important;border:0!important;color:#0a2450!important;font-weight:700;border-radius:16px!important}
 #homeSearch::placeholder{color:#0a2450!important}
 .hpill{background:#ef4444!important;color:#fff!important}
+</style>
+<style>/*navy glass glow v59*/
+body{background:
+radial-gradient(2px 2px at 12% 18%,#f5c86b99,transparent 60%),
+radial-gradient(1.5px 1.5px at 85% 9%,#f5c86b88,transparent 60%),
+radial-gradient(2px 2px at 70% 32%,#f5c86b77,transparent 60%),
+radial-gradient(1.5px 1.5px at 25% 55%,#f5c86b88,transparent 60%),
+radial-gradient(2px 2px at 92% 68%,#f5c86b77,transparent 60%),
+radial-gradient(1.5px 1.5px at 8% 82%,#f5c86b99,transparent 60%),
+radial-gradient(2px 2px at 55% 92%,#f5c86b66,transparent 60%),
+radial-gradient(circle at 85% -10%,#123a7a 0,transparent 55%),
+linear-gradient(180deg,#041a3d,#020d21)!important;background-attachment:fixed!important}
+.hcapital,.hcard,.hin,.hsale{background:linear-gradient(115deg,transparent 28%,#ffffff1a 45%,transparent 62%),linear-gradient(145deg,#0b2f66,#041a3d)!important;border:3px solid var(--c,#d9a441)!important;box-shadow:0 0 16px color-mix(in srgb,var(--c,#d9a441) 45%,transparent),inset 0 1px 0 #ffffff33!important}
+.hcapital{--c:#f5c86b;box-shadow:0 0 22px #f5c86b66,inset 0 1px 0 #ffffff44!important}
+.hcapital b,.hcard b,.hin b,.hsale b{color:#ffd76a!important;font-size:26px!important;font-weight:900!important;text-shadow:0 2px 8px #00000088}
+.hcapital small,.hcard small,.hin small,.hsale small{color:#fff!important;font-size:15px!important;font-weight:600}
+.hcapval,.hval{color:#ffd76a!important;font-size:28px!important;font-weight:900!important;text-shadow:0 2px 8px #00000088}
+.hdebt{color:#fff!important}
+.hico{box-shadow:0 0 20px var(--c,#b45309),inset 0 0 0 2px #ffffff66!important}
+.hcapital .hico{background:radial-gradient(circle,#f5c86b,#b45309)!important;border:2px solid #ffe9a8;box-shadow:0 0 24px #f5c86b!important}
+.hsale .hico{background:#f97316!important}
+header h1{color:#ffd76a!important;text-shadow:0 2px 10px #f5c86b55}
 </style>
 </body></html>
