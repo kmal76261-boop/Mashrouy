@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 51 */
+/* وضوح الخطوط والأيقونات - نسخة 52 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -193,7 +193,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 51</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 52</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -226,7 +226,7 @@ function normalizeDb(){let changed=false;if(!db.categories.includes('أصناف 
 const userBusy=()=>{const a=document.activeElement;return a&&['INPUT','SELECT','TEXTAREA'].includes(a.tagName)&&a.value!==''};
 function load(){try{return {...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(defaults)}}
 function hasData(d){return !!d&&(((d.items||[]).length)||((d.debts||[]).length)||((d.moves||[]).length)||((d.payments||[]).length)||((d.expenses||[]).length)||Number(d.cashBalance||0)!==0)}
-function save(){try{const prev=localStorage.getItem(KEY);if(prev&&hasData(JSON.parse(prev)))localStorage.setItem(KEY+'-backup',prev)}catch(e){} db._updatedAt=Date.now();localStorage.setItem(KEY,JSON.stringify(db));localStorage.setItem('pendingSync','1');render();queueCloudSave()}
+function save(){try{const prev=localStorage.getItem(KEY);if(prev&&hasData(JSON.parse(prev)))localStorage.setItem(KEY+'-backup',prev)}catch(e){} db._updatedAt=Date.now();localStorage.setItem(KEY,JSON.stringify(db));localStorage.setItem('pendingSync','1');localStorage.setItem('mashrouyLocalEditedAt',String(db._updatedAt));render();queueCloudSave()}
 // إعدادات Firebase: ضع بيانات مشروعك هنا بعد إنشائه من Firebase Console.
 const firebaseConfig = {
   apiKey: "AIzaSyBM3fZNaK-rwm6Wd6GybuSzoc7B9-QZxC8",
@@ -255,12 +255,15 @@ async function editMember(uid){if(!profile||profile.role!=='manager')return;cons
 function renderTeam(){const list=document.getElementById('teamList');if(!list)return;const infoSrc=shopInfo||cachedShopInfo();if(!infoSrc){list.innerHTML='<div class="empty">جارٍ تحميل الأعضاء… لو مفيش نت ومفيش نسخة محفوظة على الجهاز مش هيظهروا</div>';return}const info=infoSrc.memberInfo||{};const isMgr=profile&&profile.role==='manager';const uids=Object.keys(info).filter(u=>info[u].role!=='manager');list.innerHTML=uids.length?uids.map(uid=>{const m=info[uid],active=infoSrc.members&&infoSrc.members[uid]===true;return `<div class="card"><div style="display:flex;align-items:center;gap:12px">${m.photo?`<img src="${m.photo}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #f5c86b">`:`<span style="width:64px;height:64px;border-radius:50%;background:#3d1470;border:3px solid #f5c86b;color:#f5c86b;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900">${esc((m.name||'؟').trim().charAt(0))}</span>`}<div><b style="font-size:21px">${esc(m.name||'بدون اسم')}</b><p class="muted" style="font-size:17px;margin:2px 0">${esc(m.phone||'بدون رقم')} · ${active?'شغّال ✅':'معطّل ⛔'}</p></div></div>${isMgr?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" style="flex:1" onclick="editMember('${uid}')">✏️ تعديل</button><button class="secondary" style="flex:1" onclick="pickMemberPhoto('${uid}')">📷 صورة</button><button class="secondary" style="flex:1" onclick="toggleMember('${uid}',${active?'false':'true'})">${active?'⛔ تعطيل':'✅ تشغيل'}</button><button class="danger" style="flex:1" onclick="deleteMember('${uid}','${esc(m.name||'')}')">🗑️ حذف</button></div>`:''}</div>`}).join(''):'<div class="empty">لسه مفيش أعضاء مضافين</div>'}
 async function setupShop(){switchShop(profile.shopId);const ref=shopRef();const snap=await ref.get();if(!snap.exists)throw new Error('المحل غير موجود');shopInfo=snap.data();cacheShopInfo();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true))throw new Error('حسابك موقوف من المدير');if(shopInfo.name&&!localStorage.getItem('appName')){localStorage.setItem('appName',shopInfo.name);if(typeof loadAppIdentity==='function')loadAppIdentity()}
  const remote=shopInfo.data||null;cloudLoaded=true;
- if(hasData(remote)&&!hasData(db))applyRemote(remote);
+ const localEdited=Number(localStorage.getItem('mashrouyLocalEditedAt')||db._updatedAt||0);
+ if(remote&&localStorage.getItem('pendingSync')&&localEdited>=Number(remote._updatedAt||0))queueCloudSave();
+ else if(hasData(remote)&&!hasData(db)&&!localStorage.getItem('pendingSync'))applyRemote(remote);
  else if(hasData(db)&&!hasData(remote))queueCloudSave();
  else if(hasData(db)&&hasData(remote)&&localStorage.getItem('pendingSync')){if(Number(db._updatedAt||0)>=Number(remote._updatedAt||0))queueCloudSave();else applyRemote(remote)}
- else if(hasData(remote))applyRemote(remote);
+ else if(hasData(remote)&&Number(remote._updatedAt||0)>Number(db._updatedAt||0))applyRemote(remote);
+ else if(localStorage.getItem('pendingSync'))queueCloudSave();
  if(cloudUnsubscribe)cloudUnsubscribe();
- cloudUnsubscribe=ref.onSnapshot(s=>{if(!s.exists)return;shopInfo=s.data();cacheShopInfo();renderTeam();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true)){alert('المدير وقّف حسابك');cloudLogout();return}const r=s.data().data;if(!r||s.data().updatedBy===deviceId)return;if(!hasData(r)&&hasData(db)){queueCloudSave();return}if(localStorage.getItem('pendingSync')&&Number(db._updatedAt||0)>Number(r._updatedAt||0)){queueCloudSave();return}applyRemote(r);setCloudStatus('تم استلام تحديث من جهاز آخر')},err=>setCloudStatus('تعذر استقبال التحديث: '+err.message));
+ cloudUnsubscribe=ref.onSnapshot(s=>{if(!s.exists)return;shopInfo=s.data();cacheShopInfo();renderTeam();if(!(shopInfo.members&&shopInfo.members[cloudUser.uid]===true)){alert('المدير وقّف حسابك');cloudLogout();return}const r=s.data().data;if(!r||s.data().updatedBy===deviceId)return;if(!hasData(r)&&hasData(db)){queueCloudSave();return}if(localStorage.getItem('pendingSync')&&Number(localStorage.getItem('mashrouyLocalEditedAt')||db._updatedAt||0)>=Number(r._updatedAt||0)){queueCloudSave();return}applyRemote(r);setCloudStatus('تم استلام تحديث من جهاز آخر')},err=>setCloudStatus('تعذر استقبال التحديث: '+err.message));
  renderTeam();setCloudStatus('متصل — المزامنة مفعّلة')}
 async function loadProfile(user){const snap=await firebase.firestore().collection('users').doc(user.uid).get();if(!snap.exists)return null;profile=snap.data();localStorage.setItem('mashrouyProfile',JSON.stringify(profile));await setupShop();return profile}
 
@@ -331,8 +334,8 @@ function queueCloudSave(){
  clearTimeout(cloudWriteTimer);setCloudStatus('جارٍ تجهيز المزامنة…');
  cloudWriteTimer=setTimeout(async()=>{
   try{const ref=shopRef();const snap=await ref.get();const remote=snap.exists?snap.data().data:null;
-   if(hasData(remote)&&!hasData(db)){applyRemote(remote);setCloudStatus('تم استرجاع بيانات السحابة بدل النسخة الفارغة');return}
-   if(hasData(remote)&&Number(remote._updatedAt||0)>Number(db._updatedAt||0)&&snap.data().updatedBy!==deviceId){applyRemote(remote);setCloudStatus('تم استلام تحديث أحدث من جهاز آخر');return}
+   if(hasData(remote)&&!hasData(db)&&!localStorage.getItem('pendingSync')){applyRemote(remote);setCloudStatus('تم استرجاع بيانات السحابة بدل النسخة الفارغة');return}
+   if(hasData(remote)&&Number(remote._updatedAt||0)>Number(localStorage.getItem('mashrouyLocalEditedAt')||db._updatedAt||0)&&snap.data().updatedBy!==deviceId&&!localStorage.getItem('pendingSync')){applyRemote(remote);setCloudStatus('تم استلام تحديث أحدث من جهاز آخر');return}
    await ref.update({data:JSON.parse(JSON.stringify(db)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:deviceId});localStorage.removeItem('pendingSync');setCloudStatus('تم حفظ التحديث على السحابة')}
   catch(e){localStorage.setItem('pendingSync','1');setCloudStatus('الحفظ على الجهاز تم، والمزامنة هتكمل لما النت يرجع')}
  },700);
