@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 57 */
+/* وضوح الخطوط والأيقونات - نسخة 58 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -193,7 +193,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 57</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 58</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -394,20 +394,20 @@ function render(){
   const receivables=db.debts.filter(d=>d.side==='toShop').reduce((a,d)=>a+remaining(d),0);
   const payables=db.debts.filter(d=>d.side==='fromShop').reduce((a,d)=>a+remaining(d),0);
   const low=lowStockItems().length;
-  root.innerHTML=`<div class="hcapital"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('wallet','#0b5d3b')}</span><div><b>رأس المال</b><small>إجمالي رأس مال المحل</small></div></div><div class="hcapval">${money(totalCapital())}</div></div>
+  root.innerHTML=`<div class="hcapital"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('bag','#ffffff')}</span><div><b>رأس المال</b><small>إجمالي رأس مال المحل</small></div></div><div class="hcapval">${money(totalCapital())}</div></div>
 <div class="hsearchwrap" style="margin:0 0 10px"><input id="homeSearch" autocomplete="off" placeholder="ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:14px 16px;font-size:17px;border:1px solid #c7d7ee;border-radius:16px;background:#fff"><div id="homeMatches"></div></div>
 <div class="hgrid">
-<button class="hsale" style="--c:#e11d2e" onclick="moveMode='out';setPage('moves')"><span class="hico" style="background:#ffffff33">${svgIcon('cart','#ffffff')}</span><span><b>بيع</b><small>تسجيل عملية بيع جديدة</small></span></button>
-<button class="hin" style="--c:#22c55e" onclick="moveMode='in';setPage('moves')"><span class="hico" style="background:#dbeafe">${svgIcon('truck','#0b5d3b')}</span><span><b>بضائع واردة</b><small>تسجيل شراء جديد</small></span></button>
+<button class="hsale" style="--c:#22c55e" onclick="moveMode='out';setPage('moves')"><span class="hico" style="background:#ffffff33">${svgIcon('cart','#ffffff')}</span><span><b>بيع</b><small>تسجيل عملية بيع جديدة</small></span></button>
+<button class="hin" style="--c:#f97316" onclick="moveMode='in';setPage('moves')"><span class="hico" style="background:#dbeafe">${svgIcon('truck','#0b5d3b')}</span><span><b>بضائع واردة</b><small>تسجيل شراء جديد</small></span></button>
 </div>
 <div class="hgrid">
 <div class="hcard" style="--c:#2563eb" onclick="setPage('stock')"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('box','#1565c0')}</span><div><b>البضائع</b><small>القيمة</small></div></div><div class="hval">${money(inventoryValue('buy'))}</div><small class="hsub">${db.items.length} صنف</small></div>
-<div class="hcard" style="--c:#14b8a6" onclick="setPage('cash')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('cash','#2e7d32')}</span><div><b>الرصيد كاش</b><small>متاح الآن</small></div></div><div class="hval">${money(db.cashBalance)}</div><small class="hsub">في الصندوق</small></div>
+<div class="hcard" style="--c:#14b8a6" onclick="setPage('cash')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('wallet','#ffffff')}</span><div><b>الرصيد كاش</b><small>متاح الآن</small></div></div><div class="hval">${money(db.cashBalance)}</div><small class="hsub">في الصندوق</small></div>
 </div>
 <div class="hgrid">
-<div class="hcard hcenter" style="--c:#f97316" onclick="setPage('lowstock')"><span class="hico" style="background:#fee2e2">${svgIcon('warn','#e53935')}</span><b>تنبيه بانخفاض صنف</b><span class="hpill">${low} صنف يحتاج إعادة طلب</span></div>
-<div class="hcard hcenter" style="--c:#a855f7" onclick="debtTab='toShop';setPage('debts')"><span class="hico" style="background:#ede9fe">${svgIcon('book','#6a1b9a')}</span><b>الديون</b><small class="hdebt">🟢 ديون للمحل <b>${money(receivables)}</b></small><small class="hdebt">🔴 ديون على المحل <b>${money(payables)}</b></small></div>
-<div class="hcard" style="--c:#ec4899" onclick="setPage('expenses')"><div class="hhead"><span class="hico" style="background:#ffedd5">${svgIcon('receipt','#ef6c00')}</span><div><b>المصروفات</b><small>إجمالي المصروفات</small></div></div><div class="hval">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</div></div><div class="hcard" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><div class="hhead"><span class="hico" style="background:#ccfbf1">${svgIcon('ret','#00838f')}</span><div><b>المرتجعات</b><small>مرتجع بيع</small></div></div></div><div class="hcard" style="--c:#eab308" onclick="setPage('reportshome')"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('chart','#1565c0')}</span><div><b>التقارير</b><small>ملخص أداء المحل</small></div></div></div><div class="hcard" style="--c:#22c55e" onclick="setPage('stocktake')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('clip','#2e7d32')}</span><div><b>الجرد</b><small>جرد فترة معينة</small></div></div></div><div class="hcard hwide" style="--c:#a855f7" onclick="setPage('team')"><div class="hhead"><span class="hico" style="background:#ede9fe">${svgIcon('users','#6a1b9a')}</span><div><b>فريق المحل</b><small>المدير والأعضاء</small></div></div></div>
+<div class="hcard hcenter" style="--c:#ef4444" onclick="setPage('lowstock')"><span class="hico" style="background:#fee2e2">${svgIcon('warn','#e53935')}</span><b>تنبيه بانخفاض صنف</b><span class="hpill">${low} صنف يحتاج إعادة طلب</span></div>
+<div class="hcard hcenter" style="--c:#a855f7" onclick="debtTab='toShop';setPage('debts')"><span class="hico" style="background:#ede9fe">${svgIcon('users','#ffffff')}</span><b>الديون</b><small class="hdebt">🟢 ديون للمحل <b>${money(receivables)}</b></small><small class="hdebt">🔴 ديون على المحل <b>${money(payables)}</b></small></div>
+<div class="hcard" style="--c:#f59e0b" onclick="setPage('expenses')"><div class="hhead"><span class="hico" style="background:#ffedd5">${svgIcon('receipt','#ef6c00')}</span><div><b>المصروفات</b><small>إجمالي المصروفات</small></div></div><div class="hval">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</div></div><div class="hcard" style="--c:#ec4899" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><div class="hhead"><span class="hico" style="background:#ccfbf1">${svgIcon('ret','#00838f')}</span><div><b>المرتجعات</b><small>مرتجع بيع</small></div></div></div><div class="hcard" style="--c:#eab308" onclick="setPage('reportshome')"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('chart','#1565c0')}</span><div><b>التقارير</b><small>ملخص أداء المحل</small></div></div></div><div class="hcard" style="--c:#22c55e" onclick="setPage('stocktake')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('clip','#2e7d32')}</span><div><b>الجرد</b><small>جرد فترة معينة</small></div></div></div><div class="hcard hwide" style="--c:#a855f7" onclick="setPage('team')"><div class="hhead"><span class="hico" style="background:#ede9fe">${svgIcon('users','#6a1b9a')}</span><div><b>فريق المحل</b><small>المدير والأعضاء</small></div></div></div>
 </div>
 `;
  }
@@ -551,7 +551,7 @@ function addDebt(){let name=debtName.value.trim(),amount=Number(debtAmount.value
 function payDebt(id){let d=db.debts.find(x=>x.id===id),v=prompt('اكتب مبلغ السداد. المتبقي '+remaining(d));if(v===null)return;let n=Number(v);if(!Number.isFinite(n)||n<=0||n>remaining(d))return alert('مبلغ السداد غير صحيح');db.payments.push({id:crypto.randomUUID(),debtId:id,amount:n,date:Date.now()});db.cashBalance=Number(db.cashBalance||0)+(d.side==='toShop'?n:-n);save()}
 function showPayments(id){let d=db.debts.find(x=>x.id===id),ps=db.payments.filter(p=>p.debtId===id);alert('سجل سداد '+d.name+'\\n'+(ps.map(p=>new Date(p.date).toLocaleString('ar-EG')+' : '+money(p.amount)).join('\\n')||'لا توجد دفعات مسجلة'))}
 function setMoveMode(mode){moveMode=mode;selectedMoveItem=null;render()}
-function svgIcon(n,c){const p={wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>',box:'<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',cart:'<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12h10.8L21 7H6"/>',truck:'<path d="M2 6h12v11H2zM14 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/>',warn:'<path d="M12 3L22 20H2z"/><path d="M12 10v5M12 18h.01"/>',book:'<path d="M5 3h14v18H5z"/><path d="M9 3v18M12 8h4M12 12h4"/>',receipt:'<path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z"/><path d="M9 7h6M9 11h6"/>',ret:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',clip:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 12l2 2 4-4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15.3c1.6.7 2.6 2.2 3 4.7"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/>'};return `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="${c||'#0b3d91'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p[n]||''}</svg>`}
+function svgIcon(n,c){const p={wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>',box:'<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',cart:'<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12h10.8L21 7H6"/>',truck:'<path d="M2 6h12v11H2zM14 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/>',warn:'<path d="M12 3L22 20H2z"/><path d="M12 10v5M12 18h.01"/>',book:'<path d="M5 3h14v18H5z"/><path d="M9 3v18M12 8h4M12 12h4"/>',receipt:'<path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22z"/><path d="M9 7h6M9 11h6"/>',ret:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',clip:'<rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 12l2 2 4-4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15.3c1.6.7 2.6 2.2 3 4.7"/>',bag:'<path d="M9 3h6M10 3c0 2-3 3-3 6a7 7 0 1 0 10 0c0-3-3-4-3-6"/><path d="M12 10v8M9.5 12.5c.5-1 4.5-1 5 0"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/>'};return `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="${c||'#0b3d91'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p[n]||''}</svg>`}
 function homeSearch(){const q=document.getElementById('homeSearch').value.trim().toLowerCase(),box=document.getElementById('homeMatches');if(!q){box.innerHTML='';return}const found=db.items.filter(it=>String(it.code||'').toLowerCase().includes(q)||String(it.name||'').toLowerCase().includes(q)).slice(0,20);box.innerHTML=found.length?found.map(it=>`<button class="secondary" style="width:100%;text-align:right;margin-top:6px" onclick="openHomeItem('${it.id}')">${it.photo?`<img src="${it.photo}" style="width:44px;height:44px;border-radius:10px;object-fit:cover;vertical-align:middle;margin-left:8px">`:''}<b>${esc(it.name)}</b> · كود ${esc(it.code||'—')} · الموجود ${esc(it.qty)} ${unitName(it.unit)}</button>`).join(''):'<small class="note">لا توجد أصناف مطابقة</small>'}
 function openHomeItem(id){moveMode='out';setPage('moves');const inp=document.getElementById('moveSearch');const it=db.items.find(x=>x.id===id);if(inp&&it)inp.value=it.name;chooseMoveItem(id)}
 function searchMoveItem(){const q=document.getElementById('moveSearch').value.trim().toLowerCase(),box=document.getElementById('moveMatches');selectedMoveItem=null;document.getElementById('chosenMoveItem').innerHTML='لم يتم اختيار صنف بعد';document.getElementById('movePrice').textContent='';if(!q){box.innerHTML='';return}const found=db.items.filter(it=>String(it.code||'').toLowerCase().includes(q)||String(it.name||'').toLowerCase().includes(q)).slice(0,12);box.innerHTML=found.length?found.map(it=>`<button type="button" class="secondary" style="display:block;width:100%;text-align:right;margin:5px 0" onclick="chooseMoveItem('${it.id}')">${esc(it.name)} · كود ${esc(it.code||'—')} · رصيد ${esc(it.qty)}</button>`).join(''):'<small class="note">لا توجد أصناف مطابقة</small>'}
@@ -685,5 +685,30 @@ header #cloudStatus,header small{color:#e9d5ff!important}
 .hsale small{color:#fff!important}
 .hsale .hico{border:2.5px solid #fff!important;background:#ffffff22!important}
 .hsale .hico svg *{stroke:#fff!important}
+</style>
+<style>/*light brown navy preview v58*/
+body{background:linear-gradient(180deg,#06224d,#03122b)!important}
+header{background:transparent!important}
+header h1{color:#f5c86b!important}
+header p{color:#fff!important}
+header #cloudStatus{color:#cfe0f5!important}
+.hcapital,.hcard,.hin{background:linear-gradient(145deg,#f6ddae,#e9c07f)!important;border:3px solid var(--c,#d9a441)!important;border-radius:22px!important;box-shadow:0 6px 18px #00000055!important;position:relative}
+.hcapital{--c:#d9a441}
+.hcapital b,.hcard b,.hin b{color:#0a2450!important}
+.hcapital small,.hcard small,.hin small{color:#5b4326!important}
+.hcapval,.hval{color:#0a2450!important}
+.hdebt{color:#0a2450!important}
+.hsale{background:linear-gradient(145deg,#bbf7d0,#86efac)!important;border:3px solid #22c55e!important;border-radius:22px!important;position:relative;box-shadow:0 6px 18px #00000055!important}
+.hsale b{color:#0a2450!important}
+.hsale small{color:#14532d!important}
+.hico{background:var(--c,#b45309)!important;width:56px!important;height:56px!important;min-width:56px!important;box-shadow:inset 0 0 0 2px #ffffff55}
+.hcapital .hico{background:radial-gradient(circle,#a16207,#713f12)!important;border:2px solid #f5c86b}
+.hsale .hico{background:#16a34a!important}
+.hico svg{width:30px;height:30px}
+.hico svg *{stroke:#fff!important}
+.hcard::after,.hin::after,.hsale::after{content:'‹';position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#fff;font-size:26px;font-weight:900;text-shadow:0 1px 3px #0006}
+#homeSearch{background:linear-gradient(145deg,#fde047,#facc15)!important;border:0!important;color:#0a2450!important;font-weight:700;border-radius:16px!important}
+#homeSearch::placeholder{color:#0a2450!important}
+.hpill{background:#ef4444!important;color:#fff!important}
 </style>
 </body></html>
