@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 67 */
+/* وضوح الخطوط والأيقونات - نسخة 68 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -193,7 +193,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 67</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 68</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -869,5 +869,26 @@ body,main,#app{background:#050505!important}
 .hxteam b{font-size:26px;color:#000;display:block}
 .hxteam small{font-size:14px;color:#292524;display:block}
 .hxchev{margin-inline-start:auto;font-size:30px;font-weight:900;color:#000}
+</style>
+<style>/*preview match v68*/
+.hx{position:relative;background:#facc15!important}
+.hx::before{content:'';position:absolute;inset:3px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#262626,#000);z-index:0}
+.hx>*{position:relative;z-index:1}
+.hx:nth-child(2)::before,.hx:nth-child(5)::before,.hx:nth-child(7)::before,.hx:nth-child(9)::before{background:radial-gradient(circle at 30% 18%,#fef9c3aa,transparent 45%),linear-gradient(160deg,#fde047,#d99a06)}
+.hx:nth-child(2) b,.hx:nth-child(5) b,.hx:nth-child(7) b,.hx:nth-child(9) b{color:#000!important}
+.hx:nth-child(2) small,.hx:nth-child(5) small,.hx:nth-child(7) small,.hx:nth-child(9) small{color:#292524!important}
+.hx:nth-child(2) .hxI,.hx:nth-child(5) .hxI,.hx:nth-child(7) .hxI,.hx:nth-child(9) .hxI{background:#000!important}
+.hx:nth-child(2) .hxI svg *, .hx:nth-child(5) .hxI svg *, .hx:nth-child(7) .hxI svg *, .hx:nth-child(9) .hxI svg *{stroke:#facc15!important}
+.hx:nth-child(4) b,.hx:nth-child(6) b,.hx:nth-child(8) b,.hx:nth-child(10) b{color:#facc15!important}
+.hx:nth-child(4) small,.hx:nth-child(6) small,.hx:nth-child(8) small,.hx:nth-child(10) small{color:#fde68a!important}
+.hx:nth-child(4) .hxI,.hx:nth-child(6) .hxI,.hx:nth-child(8) .hxI,.hx:nth-child(10) .hxI{background:radial-gradient(circle,#fef08a,#eab308)!important}
+.hx:nth-child(4) .hxI svg *, .hx:nth-child(6) .hxI svg *, .hx:nth-child(8) .hxI svg *, .hx:nth-child(10) .hxI svg *{stroke:#000!important}
+.hxI{width:64px!important;height:64px!important;min-width:64px!important}
+.hxgrid{gap:6px}
+.hxcapV{direction:ltr;text-align:right}
+.hxv{direction:ltr}
+.hsearchwrap::after{filter:none!important;background-color:#000!important;border-radius:12px}
+header button svg *{stroke:#facc15!important}
+.hxchev{transform:scaleX(-1)}
 </style>
 </body></html>
