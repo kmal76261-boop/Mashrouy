@@ -43,7 +43,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 body{font-size:var(--fs,16px);font-family:var(--ff,Tahoma),Tahoma,Arial,sans-serif}input,button,select,textarea{font-size:var(--fs,16px);font-family:inherit}.stat{font-size:var(--num,23px)!important}.row b,.card b{font-size:calc(var(--num,23px)*.75)}header{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:0 0 24px 24px;padding:22px 18px 20px;box-shadow:0 6px 20px #0003}header h1{font-size:26px}.card,.panel,.tile{border-radius:18px!important;box-shadow:0 4px 16px #00000014}.tile,.card{background:var(--cardbg,#ffffff)!important}button{border-radius:14px!important;padding:11px 16px}input,select,textarea{border-radius:12px!important;padding:11px;border:1px solid #c2d2e6}.tabs button{border-radius:999px!important}
 html,body{overscroll-behavior-y:none}
 
-/* وضوح الخطوط والأيقونات - نسخة 71 */
+/* وضوح الخطوط والأيقونات - نسخة 72 */
 body{font-size:18px;line-height:1.6}
 header h1{font-size:30px}header p{font-size:16px}
 h2{font-size:25px}h3{font-size:21px}
@@ -193,7 +193,7 @@ button.danger{background:#3d0a14!important;color:#ffb3a7!important;border:1.5px 
 <label>الرقم السري</label><input id="authPass" type="password" placeholder="••••••">
 <button class="primary" onclick="cloudLogin()">دخول</button>
 <p class="muted" id="swStatus">جارٍ تجهيز العمل بدون نت…</p>
-<p class="muted" id="authMessage"></p><p class="muted">نسخة 71</p>
+<p class="muted" id="authMessage"></p><p class="muted">نسخة 72</p>
 </div></div>
 <div id="freshBanner" style="max-width:760px;margin:10px auto 0;padding:9px 12px;color:#0b3d91;background:#e3eefb;border-radius:10px;font-size:12px;text-align:center">نسخة بداية جديدة وفارغة — ابدأ بإضافة بضائعك وبيانات محلك</div><main id="app"></main>
 <script>window.onerror=function(m){var e=document.getElementById('authMessage');if(e)e.textContent='خطأ: '+m};</script>
@@ -391,24 +391,16 @@ function render(){
  const root=document.getElementById('app');
 
  if(page==='capital'){
-  const receivables=db.debts.filter(d=>d.side==='toShop').reduce((a,d)=>a+remaining(d),0);
-  const payables=db.debts.filter(d=>d.side==='fromShop').reduce((a,d)=>a+remaining(d),0);
-  const low=lowStockItems().length;
-  root.innerHTML=`<div class="hcapital"><span class="capdeco"><svg viewBox="0 0 150 120" fill="none" stroke="#d9a441" stroke-width="1.6"><circle cx="18" cy="60" r="52" opacity=".5"/><circle cx="18" cy="60" r="40" opacity=".4"/><circle cx="18" cy="60" r="28" opacity=".35"/><path d="M28 88l14-16 10 8 16-22" opacity=".8"/><rect x="86" y="52" width="7" height="34" opacity=".7"/><rect x="98" y="40" width="7" height="46" opacity=".7"/><rect x="110" y="60" width="7" height="26" opacity=".7"/><circle cx="42" cy="98" r="13" opacity=".9"/><text x="42" y="104" text-anchor="middle" font-size="15" fill="#d9a441" stroke="none">$</text><ellipse cx="78" cy="104" rx="14" ry="5" opacity=".8"/><ellipse cx="78" cy="96" rx="14" ry="5" opacity=".8"/><ellipse cx="78" cy="88" rx="14" ry="5" opacity=".8"/><rect x="96" y="14" width="20" height="20" rx="3" opacity=".7"/><path d="M100 30l5-7 4 4 4-6" opacity=".8"/></svg></span><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('bag','#ffffff')}</span><div><b>رأس المال</b><small>إجمالي رأس المال الحالي</small></div></div><div class="hcapval">${money(totalCapital())}</div></div>
-<div class="hsearchwrap" style="margin:0 0 10px"><input id="homeSearch" autocomplete="off" placeholder="🔍 ابحث بالاسم أو الكود" oninput="homeSearch()" style="width:100%;padding:14px 16px;font-size:17px;border:1px solid #c7d7ee;border-radius:16px;background:#fff"><div id="homeMatches"></div><div style="display:flex;gap:8px;margin-top:8px"><button type="button" onclick="searchByPhoto(true)" style="flex:1;padding:12px;border-radius:14px;border:2px solid #f5c86b;background:#111;color:#f5c86b;font-size:16px;font-weight:800">📷 ابحث بصورة بالكاميرا</button><button type="button" onclick="searchByPhoto(false)" style="flex:1;padding:12px;border-radius:14px;border:2px solid #f5c86b;background:#111;color:#f5c86b;font-size:16px;font-weight:800">🖼️ ابحث بصورة من الملفات</button></div><div id="photoMatches"></div></div>
-<div class="hgrid">
-<button class="hsale" style="--c:#f97316" onclick="moveMode='out';setPage('moves')"><span class="hico" style="background:#ffffff33">${svgIcon('cart','#ffffff')}</span><span><b>بيع</b><small>تسجيل عملية بيع جديدة</small></span></button>
-<button class="hin" style="--c:#f97316" onclick="moveMode='in';setPage('moves')"><span class="hico" style="background:#dbeafe">${svgIcon('truck','#0b5d3b')}</span><span><b>بضائع واردة</b><small>إضافة بضاعة جديدة</small></span></button>
-</div>
-<div class="hgrid">
-<div class="hcard" style="--c:#2563eb" onclick="setPage('stock')"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('box','#1565c0')}</span><div><b>البضائع</b><small>عدد الأصناف المتوفرة</small></div></div><div class="hval">${db.items.length} <small style="font-size:16px">صنف</small></div></div>
-<div class="hcard" style="--c:#14b8a6" onclick="setPage('cash')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('wallet','#ffffff')}</span><div><b>الرصيد كاش</b><small>النقد المتوفر اليوم</small></div></div><div class="hval">${money(db.cashBalance)}</div></div>
-</div>
-<div class="hgrid">
-<div class="hcard hcenter" style="--c:#ef4444" onclick="setPage('lowstock')"><span class="hico" style="background:#fee2e2">${svgIcon('warn','#e53935')}</span><b>تنبيه بانخفاض صنف</b><span class="hpill">${low} صنف يحتاج إعادة طلب</span></div>
-<div class="hcard hcenter" style="--c:#a855f7" onclick="debtTab='toShop';setPage('debts')"><span class="hico" style="background:#ede9fe">${svgIcon('users','#ffffff')}</span><b>الديون</b><small class="hdebt">🟢 ديون للمحل <b>${money(receivables)}</b></small><small class="hdebt">🔴 ديون على المحل <b>${money(payables)}</b></small></div>
-<div class="hcard" style="--c:#f59e0b" onclick="setPage('expenses')"><div class="hhead"><span class="hico" style="background:#ffedd5">${svgIcon('receipt','#ef6c00')}</span><div><b>المصروفات</b><small>تسجيل مصاريف المحل</small></div></div><div class="hval">${money(db.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0))}</div></div><div class="hcard" style="--c:#ec4899" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><div class="hhead"><span class="hico" style="background:#ccfbf1">${svgIcon('ret','#00838f')}</span><div><b>المرتجعات</b><small>عرض المرتجعات</small></div></div></div><div class="hcard" style="--c:#eab308" onclick="setPage('reportshome')"><div class="hhead"><span class="hico" style="background:#dbeafe">${svgIcon('chart','#1565c0')}</span><div><b>التقارير</b><small>ملخص أداء المحل</small></div></div></div><div class="hcard" style="--c:#22c55e" onclick="setPage('stocktake')"><div class="hhead"><span class="hico" style="background:#dcfce7">${svgIcon('clip','#2e7d32')}</span><div><b>الجرد</b><small>جرد فترة معينة</small></div></div></div><div class="hcard hwide" style="--c:#a855f7" onclick="setPage('team')"><div class="hhead"><span class="hico" style="background:#ede9fe">${svgIcon('users','#6a1b9a')}</span><div><b>فريق المحل</b><small>المدير والأعضاء</small></div></div></div>
-</div>
+ const low=lowStockItems().length;
+ root.innerHTML=`
+<div class="nvcap"><div class="nvcapTop"><div><b>رأس المال</b><small>إجمالي رأس المال الحالي</small></div><span class="nvcapIco">${svgIcon('wallet','#b8860b')}</span></div><div class="nvcapVal">${money(totalCapital())}</div><div class="nvcapRow"><div><small>قيمة البضاعة</small><b>${money(inventoryValue('buy'))}</b></div><div><small>الكاش المتاح</small><b>${money(db.cashBalance)}</b></div></div></div>
+<div class="nvsearch"><span class="nvsearchBtn">🔍</span><input id="homeSearch" autocomplete="off" placeholder="ابحث بالاسم أو الكود..." oninput="homeSearch()"></div>
+<div id="homeMatches"></div>
+<div style="display:flex;gap:8px;margin:8px 0"><button type="button" onclick="searchByPhoto(true)" style="flex:1;padding:11px;border-radius:14px;border:2px solid #e8b64c;background:#0a1f44;color:#e8b64c;font-size:15px;font-weight:800">📷 ابحث بصورة بالكاميرا</button><button type="button" onclick="searchByPhoto(false)" style="flex:1;padding:11px;border-radius:14px;border:2px solid #e8b64c;background:#0a1f44;color:#e8b64c;font-size:15px;font-weight:800">🖼️ ابحث بصورة من الملفات</button></div>
+<div id="photoMatches"></div>
+<div class="nvhead"><b>الخدمات السريعة</b></div>
+<div class="nvgrid"><div class="nvtile" onclick="moveMode='out';setPage('moves')"><span class="nvico">${svgIcon('cart','#e8b64c')}</span><b>بيع</b><small>سجل عملية بيع جديدة بسرعة</small></div><div class="nvtile" onclick="moveMode='in';setPage('moves')"><span class="nvico">${svgIcon('truck','#e8b64c')}</span><b>بضائع واردة</b><small>استلم فاتورة شراء وضيف للمخزون</small></div><div class="nvtile" onclick="setPage('stock')"><span class="nvico">${svgIcon('box','#e8b64c')}</span><b>البضائع</b><small>إدارة الأصناف والأسعار والمخزون</small></div><div class="nvtile" onclick="setPage('cash')"><span class="nvico">${svgIcon('wallet','#e8b64c')}</span><b>الرصيد كاش</b><small>متابعة النقدية داخل المحل</small></div><div class="nvtile" onclick="setPage('lowstock')"><span class="nvbadge">${low}</span><span class="nvico">${svgIcon('warn','#e8b64c')}</span><b>تنبيه بانخفاض صنف</b><small>أصناف تحتاج إعادة طلب الآن</small></div><div class="nvtile" onclick="debtTab='toShop';setPage('debts')"><span class="nvico">${svgIcon('users','#e8b64c')}</span><b>الديون</b><small>حسابات العملاء والموردين</small></div><div class="nvtile" onclick="setPage('expenses')"><span class="nvico">${svgIcon('receipt','#e8b64c')}</span><b>المصروفات</b><small>تسجيل مصاريف التشغيل اليومية</small></div><div class="nvtile" onclick="returnFilterItemId=null;moveMode='return';setPage('returns')"><span class="nvico">${svgIcon('ret','#e8b64c')}</span><b>المرتجعات</b><small>متابعة المرتجع من وإلى العملاء</small></div><div class="nvtile" onclick="setPage('reportshome')"><span class="nvico">${svgIcon('chart','#e8b64c')}</span><b>التقارير</b><small>تقارير المبيعات والأرباح</small></div><div class="nvtile" onclick="setPage('stocktake')"><span class="nvico">${svgIcon('clip','#e8b64c')}</span><b>الجرد</b><small>جرد فعلي للمخزون الحالي</small></div></div>
+<div class="nvteam" onclick="setPage('team')"><div><b>فريق المحل</b><small>المدير والأعضاء</small></div><span class="nvteamAll">عرض الكل ‹</span></div>
 `;
  }
  if(page==='inventory'){
@@ -782,4 +774,32 @@ function pickItemPhoto(id){const cam=confirm('تصوير بالكاميرا؟\n�
 function imgHash(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=9;c.height=8;const x=c.getContext('2d');x.drawImage(im,0,0,9,8);const d=x.getImageData(0,0,9,8).data;let bits='';for(let r=0;r<8;r++)for(let col=0;col<8;col++){const i=(r*9+col)*4,j=i+4;const g1=d[i]*.3+d[i+1]*.59+d[i+2]*.11,g2=d[j]*.3+d[j+1]*.59+d[j+2]*.11;bits+=g1>g2?'1':'0'}res(bits)};im.onerror=()=>res(null);im.src=src})}
 function hashSim(a,b){if(!a||!b)return 0;let same=0;for(let i=0;i<64;i++)if(a[i]===b[i])same++;return Math.round(same/64*100)}
 function searchByPhoto(cam){const input=document.createElement('input');input.type='file';input.accept='image/*';if(cam)input.capture='environment';input.onchange=async()=>{if(!input.files[0])return;const box=document.getElementById('photoMatches');box.innerHTML='<div class="card">جاري مقارنة الصورة بصور الأصناف…</div>';compressPhoto(input.files[0],async d=>{const h=await imgHash(d);const scored=[];for(const it of db.items){const photos=it.photos&&it.photos.length?it.photos:(it.photo?[it.photo]:[]);let best=0;for(const p of photos){best=Math.max(best,hashSim(h,await imgHash(p)))}if(photos.length)scored.push({it,best})}scored.sort((a,b)=>b.best-a.best);const top=scored.filter(x=>x.best>=55).slice(0,5);box.innerHTML='<div class="card"><b>أقرب أصناف للصورة:</b>'+(top.length?top.map(x=>'<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><img src="'+(x.it.photos||[x.it.photo])[0]+'" style="width:56px;height:56px;border-radius:12px;object-fit:cover"><div><b>'+esc(x.it.name)+'</b> <small>تشابه '+x.best+'%</small><br><small>كود '+esc(x.it.code)+' — المتوفر '+x.it.qty+' — سعر البيع '+money(x.it.retail||x.it.sell)+'</small></div></div>').join(''):'<br>مفيش صنف بصورة قريبة. اتأكد إن الصنف متسجل له صورة وصور من نفس الزاوية تقريبًا.')+'</div>'})};input.click()}
-</script></body></html>
+</script><style>/*navy gold home v72*/
+body,main,#app{background:#fdf6e9!important}
+header{background:linear-gradient(160deg,#0d2a5c,#04122e)!important;color:#fff!important;border-radius:0 0 34px 34px;padding:22px 18px 30px!important;box-shadow:none!important}
+header h1,header p{color:#fff!important}
+.nvcap{background:linear-gradient(150deg,#fffdf6,#fdf0d5);border-radius:26px;padding:18px;margin:-14px 2px 12px;box-shadow:0 10px 26px #0a1f4422;position:relative}
+.nvcapTop{display:flex;justify-content:space-between;align-items:flex-start}
+.nvcapTop b{font-size:24px;color:#0a1f44;display:block}
+.nvcapTop small{font-size:14px;color:#5b6b8c}
+.nvcapIco{width:52px;height:52px;border-radius:16px;background:#fdf0d5;display:flex;align-items:center;justify-content:center}
+.nvcapIco svg{width:30px;height:30px}.nvcapIco svg *{stroke:#b8860b!important}
+.nvcapVal{font-size:40px;font-weight:900;color:#0a1f44;margin:6px 0}
+.nvcapRow{display:flex;gap:10px;border-top:1px solid #e8dcc0;padding-top:10px}
+.nvcapRow>div{flex:1}.nvcapRow small{display:block;color:#5b6b8c;font-size:13px}.nvcapRow b{color:#0a1f44;font-size:19px}
+.nvsearch{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:8px 10px;box-shadow:0 6px 18px #0a1f4418}
+.nvsearch input{flex:1;border:0!important;outline:0;font-size:17px;background:transparent;padding:10px 4px!important}
+.nvsearchBtn{width:48px;height:48px;min-width:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d488,#d99a06);display:flex;align-items:center;justify-content:center;font-size:21px}
+.nvhead{margin:16px 2px 10px}.nvhead b{font-size:23px;color:#0a1f44;border-bottom:3px solid #e8b64c;padding-bottom:3px}
+.nvgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.nvtile{position:relative;background:linear-gradient(165deg,#0d2a5c,#04122e);border-radius:18px;padding:12px 3px 10px;text-align:center;cursor:pointer;box-shadow:0 8px 18px #0a1f4433}
+.nvico{width:46px;height:46px;margin:0 auto 7px;border:2px solid #e8b64c;border-radius:15px;display:flex;align-items:center;justify-content:center;background:#ffffff10}
+.nvico svg{width:27px;height:27px}.nvico svg *{stroke:#e8b64c!important;stroke-width:2}
+.nvtile b{display:block;color:#fff;font-size:14.5px;line-height:1.35}
+.nvtile small{display:block;color:#f0d49a;font-size:10.5px;line-height:1.4;margin-top:3px}
+.nvbadge{position:absolute;top:6px;inset-inline-start:6px;background:#dc2626;color:#fff;border-radius:999px;min-width:21px;height:21px;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.nvteam{margin-top:14px;background:linear-gradient(150deg,#0d2a5c,#04122e);border-radius:24px;padding:20px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.nvteam b{color:#fff;font-size:25px;display:block}.nvteam small{color:#f0d49a;font-size:14px}
+.nvteamAll{color:#fff;font-size:15px}
+</style>
+</body></html>
